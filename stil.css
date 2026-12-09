@@ -57,6 +57,7 @@ table.sorular small{display:block;color:var(--muted);font-weight:400}
 .mean{font-size:17px;font-weight:500;margin:0}.nuance{margin:0;max-width:65ch}.soru{margin:0;color:var(--muted);font-family:var(--ru)}
 .ex{border-left:2px solid var(--line);padding-left:12px;display:flex;flex-direction:column}
 .ex .r{font-family:var(--ru);font-size:16px}.ex .t{color:var(--muted);font-size:14px}
+.aorn{display:flex;flex-direction:column;gap:8px;margin:4px 0 2px}.aorn .eyebrow{margin:0}.ex .an{font-size:12.5px;color:var(--muted);font-weight:600}
 .gov{display:flex;flex-wrap:wrap;gap:6px}
 .chip{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:6px;padding:3px 8px;font-size:13px;background:var(--bg)}
 .chip .r{font-family:var(--ru)}.chip .arrow{color:var(--muted)}.chip .tr{color:var(--accent);font-weight:600}
