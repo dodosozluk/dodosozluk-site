@@ -19,6 +19,7 @@ nav{display:flex;gap:14px;font-size:14px;font-weight:500}nav a{text-decoration:n
 .sonuc a:hover,.sonuc a:focus{background:var(--blue-soft);outline:none}
 .sonuc b{font-family:var(--ru);font-size:16px}.sonuc small{color:var(--muted);align-self:center}
 .sonuc p{margin:0;padding:10px 14px;color:var(--muted);font-size:14px}
+.sonuc .oneri{background:var(--blue-soft);border-bottom:1px solid var(--line)}.sonuc .oneri p{color:var(--ink);padding:8px 14px 2px}.sonuc .oneri a{border-bottom:none}
 h1{font-family:var(--ru);font-size:26px;margin:0;text-wrap:balance}
 .block{display:flex;flex-direction:column;gap:12px}
 .eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0}

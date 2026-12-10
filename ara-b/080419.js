@@ -1,0 +1,1 @@
+ARAB("080419",[["şimdiki/gelecek zaman, я","şimdiki/gelecek zaman, они"],{"иду":[[33986,0,3]],"идут":[[33986,1,3]]}]);
