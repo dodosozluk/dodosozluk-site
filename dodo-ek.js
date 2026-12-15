@@ -34,3 +34,17 @@
     window.addEventListener('scroll',function(){if(bekle)return;bekle=true;requestAnimationFrame(function(){b.hidden=!(dar.matches&&window.scrollY>500);bekle=false})},{passive:true});
   }
 })();
+/* ana-ekran v1 başlangıç: ana_ekran.py ekler; elle değiştirmeyin */
+(function(){try{
+  var ua=navigator.userAgent||'',tel=/Android/i.test(ua)&&/Mobile/i.test(ua);
+  var sayfa=/\/ana-ekran(\.html)?$/.test(location.pathname),gor=false;
+  try{gor=!!localStorage.getItem('dodo-ana-ekran-v1')}catch(e){}
+  /* Android Chrome'un "yükle" penceresi: duyuru bu sayfada gösterilecekse ya da anlatım açıksa saklanır, düğmeyle açılır; öteki durumlarda Chrome kendi önerisini gösterir */
+  window.addEventListener('beforeinstallprompt',function(e){
+    window.dodoKurulum=e;
+    if(tel&&(sayfa||!gor||window.dodoAePencereAcik))e.preventDefault();
+    if(window.dodoAeKurulumHazir)window.dodoAeKurulumHazir();
+  });
+  if(!document.querySelector('script[src="/ana-ekran.js"]')){var s=document.createElement('script');s.src='/ana-ekran.js';document.head.appendChild(s)}
+}catch(e){}})();
+/* ana-ekran v1 bitiş */
