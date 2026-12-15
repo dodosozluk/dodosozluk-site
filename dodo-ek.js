@@ -48,3 +48,9 @@
   if(!document.querySelector('script[src="/ana-ekran.js"]')){var s=document.createElement('script');s.src='/ana-ekran.js';document.head.appendChild(s)}
 }catch(e){}})();
 /* ana-ekran v1 bitiş */
+/* cevrimdisi v1 başlangıç: cevrimdisi.py ekler; elle değiştirmeyin */
+(function(){try{
+  if(!('serviceWorker' in navigator)||location.protocol!=='https:')return;
+  window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(function(){})});
+}catch(e){}})();
+/* cevrimdisi v1 bitiş */

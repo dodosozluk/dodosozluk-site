@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Çevrimdışı kullanım | Dodo Sözlük</title>
+<meta name="description" content="Dodo Sözlük internetsiz nasıl kullanılır: kayıtlı sayfalar ve arama dizini.">
+<meta name="robots" content="noindex">
+
+<link rel="canonical" href="https://dodosozluk.com/cevrimdisi.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dodo Sözlük">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Çevrimdışı kullanım">
+<meta property="og:description" content="Dodo Sözlük internetsiz nasıl kullanılır: kayıtlı sayfalar ve arama dizini.">
+<meta property="og:url" content="https://dodosozluk.com/cevrimdisi.html">
+
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/fontlar/fontlar.css">
+<link rel="stylesheet" href="/stil.css">
+<link rel="stylesheet" href="/dodo-ek.css">
+<link rel="stylesheet" href="/dodo-tema.css">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/favicon-180.png">
+<meta property="og:image" content="https://dodosozluk.com/og-gorsel.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dodo Sözlük: Sözlükten fazlası">
+<meta name="twitter:image" content="https://dodosozluk.com/og-gorsel.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#F6F1E5">
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="/"><img src="/logo.png" alt="Dodo Sözlük" width="1121" height="211"></a>
+  <nav aria-label="Ana menü"><a class="nav-yds" href="/yds-hazirlik.html">YDS hazırlık</a><a href="/yds-calis.html">Kartlar</a><a href="/kokler.html">Ön ekler</a><a href="/kaliplar.html">Kalıplar</a><a href="/oyunlar.html">Oyunlar</a></nav>
+  <div class="search"><input id="q" type="search" placeholder="Rusça ya da Türkçe yazın: резать, kesmek…" aria-label="Sözlükte ara" autocomplete="off" data-kok="/"><div id="sonuc" class="sonuc" hidden></div></div>
+</header>
+<main id="icerik">
+<style>
+#icerik [hidden]{display:none!important} /* Claude 16 Ara: .block/.cd-kutu flex olduğu için hidden işlemiyordu */
+.cd-kutu{border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.cd-kutu p{margin:0}
+.cd-durum{color:var(--muted);font-size:15px}
+.cd-cubuk{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.cd-cubuk span{display:block;height:100%;width:0;background:var(--ink);transition:width .2s}
+.cd-liste{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0;padding:0;list-style:none}
+.cd-liste a{font-family:var(--ru)}
+.cd-ikincil{font:inherit;font-size:14px;border:1.5px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--bg);color:var(--ink);cursor:pointer;align-self:flex-start}
+</style>
+<section class="block" id="cd-yok" hidden>
+<h1>İnternet bağlantısı yok</h1>
+<p class="lead" id="cd-yok-metin">Açmak istediğiniz sayfa bu cihaza kaydedilmemiş. Bağlantı gelince sayfa kendiliğinden açılır; isterseniz sayfayı yenileyin.</p>
+<div class="cd-kutu" id="cd-kisa" hidden><p class="eyebrow">Kısa anlam</p><p><b lang="ru" id="cd-kisa-ru"></b>: <span id="cd-kisa-tr"></span></p><p class="cd-durum">Ayrıntılı sayfa (çekimler, örnek cümleler) internet gelince açılır.</p></div>
+<p>Yukarıdaki arama kutusu internetsiz de çalışabilir: daha önce aradığınız harflerle başlayan sözcükler ya da arama dizinini indirdiyseniz bütün sözcükler kısa anlamlarıyla çıkar.</p>
+</section>
+<section class="block" id="cd-bilgi">
+<h1>Çevrimdışı kullanım</h1>
+<p class="lead">Dodo Sözlük, açtığınız sayfaları bu cihaza kendiliğinden kaydeder. İnternet kesilince kayıtlı sayfalar yine açılır. Arama dizinini bir kez indirirseniz sözlükte internetsiz de arama yapabilirsiniz.</p>
+<div class="cd-kutu">
+<p><b>Arama dizini</b>: bütün sözcükler ve kısa Türkçe anlamları (yaklaşık <span id="cd-boyut">16</span> MB). Wi-Fi'deyken indirmeniz önerilir.</p>
+<p class="cd-durum" id="cd-arama-durum">Kontrol ediliyor…</p>
+<div class="cd-cubuk" hidden><span></span></div>
+<button type="button" class="ana" id="cd-indir" hidden>Arama dizinini indir</button>
+</div>
+<div class="cd-kutu">
+<p><b>Kayıtlı sayfalar</b>: en son açtığınız 400 sayfaya kadar.</p>
+<p class="cd-durum" id="cd-sayfa-durum">Kontrol ediliyor…</p>
+<button type="button" class="cd-ikincil" id="cd-sil" hidden>Kayıtların hepsini sil</button>
+</div>
+<p class="cd-durum">Kayıtlar yalnızca bu cihazdaki tarayıcıda tutulur, sunucuya bir şey gönderilmez. iPhone'da bir süre (birkaç hafta) kullanılmayan sitelerin kayıtlarını tarayıcı kendiliğinden silebilir; o zaman sayfalar yeniden açıldıkça tekrar kaydedilir.</p>
+</section>
+<section class="block" id="cd-kayitli" hidden>
+<h2>Bu cihazda kayıtlı sözcükler</h2>
+<ul class="cd-liste" id="cd-kayitli-liste"></ul>
+</section>
+</main>
+<footer>© 2026 Dodo Sözlük · Açıklamalar ve örnek cümleler bize aittir. Çekim tabloları: <a href="https://github.com/Badestrand/russian-dictionary">OpenRussian</a> verisi (CC BY-SA 4.0). <br><a href="/karistirilanlar.html">Sık karıştırılanlar</a> · <a href="/hakkinda.html">Hakkında ve kaynaklar</a> · <a href="/kosullar.html">Kullanım koşulları</a> · <a href="/gizlilik.html">Gizlilik ve KVKK</a> · <a href="/iletisim.html">İletişim</a></footer>
+</div>
+<script src="/site.js" defer></script>
+<script src="/dodo-ek.js" defer></script>
+<!-- Cloudflare Web Analytics -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "724421cb1ca64c70967db2a96999bd0d"}'></script>
+<!-- End Cloudflare Web Analytics -->
+<script src="/cevrimdisi.js" defer></script>
+</body>
+</html>
