@@ -5,7 +5,13 @@ var D={kart:{},yeniGun:0,yeniSay:0,hedef:15,yon:"ru"};
 try{var x=JSON.parse(localStorage.getItem(ANAHTAR)||"null");if(x)for(var k in x)D[k]=x[k]}catch(e){}
 function kaydet(){try{localStorage.setItem(ANAHTAR,JSON.stringify(D))}catch(e){}}
 if(D.yeniGun!==GUN){D.yeniGun=GUN;D.yeniSay=0}
+/* DODO-BENIM */
+var BENIM=[];try{BENIM=JSON.parse(localStorage.getItem("dodo-kartlarim-v1")||"[]")||[]}catch(e){}
+function nrm(s){return String(s||"").replace(/\u0301/g,"").toLowerCase().replace(/ё/g,"е")}
 var IX={};K.forEach(function(c,i){IX[c.s]=i});
+var NX={};K.forEach(function(c,i){var n=nrm(c.w);if(!(n in NX))NX[n]=i});
+var BENSAY=0;BENIM.forEach(function(b){if(!b||!b.l)return;var i=(b.u&&(b.u in IX))?IX[b.u]:NX[nrm(b.l)];
+  if(i!=null){if(K[i].benim)return;K[i].benim=1}else{var s=b.u||("benim-"+nrm(b.l));if(s in IX)return;IX[s]=K.length;K.push({s:s,w:b.l,t:b.m||"",p:b.t||"",benim:1,bag:!!b.u})}BENSAY++});
 function $(s){return document.querySelector(s)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})}
 function karis(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
@@ -18,14 +24,14 @@ document.querySelectorAll(".sekme button").forEach(function(b){b.addEventListene
 var oturum=[],tekrar=[];
 function sira(){
   var vadesi=[],yeni=[];
-  K.forEach(function(c){var d=D.kart[c.s];if(d){if(d.d<=GUN)vadesi.push(c)}else yeni.push(c)});
+  var benimYeni=[];K.forEach(function(c){if(D.yalnizBenim&&!c.benim)return;var d=D.kart[c.s];if(d){if(d.d<=GUN)vadesi.push(c)}else if(c.benim)benimYeni.push(c);else yeni.push(c)});
   vadesi.sort(function(a,b){return D.kart[a.s].d-D.kart[b.s].d});
   var kalan=Math.max(0,D.hedef-D.yeniSay);
-  return {vadesi:vadesi,yeni:yeni.slice(0,kalan),toplamYeni:yeni.length};
+  return {vadesi:vadesi,yeni:benimYeni.concat(yeni.slice(0,kalan)),toplamYeni:yeni.length+benimYeni.length};
 }
 function ozet(){
   var s=sira(),ogren=0;for(var k in D.kart)if(D.kart[k].b>=4)ogren++;
-  $("#kart-ozet").innerHTML='<span><b>'+s.vadesi.length+'</b> tekrar</span><span><b>'+s.yeni.length+'</b> yeni</span><span><b>'+Object.keys(D.kart).length+'</b> çalışılan</span><span><b>'+ogren+'</b> yerleşen</span>';
+  $("#kart-ozet").innerHTML='<span><b>'+s.vadesi.length+'</b> tekrar</span><span><b>'+s.yeni.length+'</b> yeni</span><span><b>'+Object.keys(D.kart).length+'</b> çalışılan</span><span><b>'+ogren+'</b> yerleşen</span>'+(BENSAY?'<span><b>'+BENSAY+'</b> sizin eklediğiniz</span>':'');
   return s;
 }
 function siradaki(){
@@ -37,9 +43,9 @@ function siradaki(){
 var simdiki=null;
 function kartGoster(){
   ozet();simdiki=siradaki();var A=$("#kart");
-  if(!simdiki){A.innerHTML='<div class="bitti"><b>Bugünlük bu kadar.</b><p>Yarın tekrar zamanı gelen kartlar burada olacak. İsterseniz günlük yeni kelime sayısını artırın ya da kısa teste geçin.</p></div>';return}
+  if(!simdiki){A.innerHTML=(D.yalnizBenim&&!BENSAY)?'<div class="bitti"><b>Henüz kendi kartınız yok.</b><p>Ders sayfalarında Rusça bir kelimeye dokunup «Kartlarıma ekle» deyin; kelime burada çıkar.</p></div>':'<div class="bitti"><b>Bugünlük bu kadar.</b><p>Yarın tekrar zamanı gelen kartlar burada olacak. İsterseniz günlük yeni kelime sayısını artırın ya da kısa teste geçin.</p></div>';return}
   var c=simdiki,ru=D.yon==="ru";
-  A.innerHTML='<div class="on" lang="'+(ru?"ru":"tr")+'">'+(ru?'<span class="kw">'+esc(c.w)+'</span>':'<span class="kt">'+esc(c.t)+'</span>')+'<span class="tag t-lvl">'+esc(c.p)+'</span>'+(D.kart[c.s]?"":'<span class="tag t-yds">yeni</span>')+'</div>'
+  A.innerHTML='<div class="on" lang="'+(ru?"ru":"tr")+'">'+(ru?'<span class="kw">'+esc(c.w)+'</span>':'<span class="kt">'+esc(c.t)+'</span>')+'<span class="tag t-lvl">'+esc(c.p)+'</span>'+(D.kart[c.s]?"":'<span class="tag t-yds">yeni</span>')+(c.benim?'<span class="tag">sizin eklediğiniz</span>':'')+'</div>'
    +'<p class="ipucu">Önce aklınızdan söyleyin, sonra çevirin.</p>'
    +'<button class="ana" id="cevir">Cevabı göster</button><div id="arka" hidden></div>';
   $("#cevir").addEventListener("click",arka);
@@ -51,14 +57,14 @@ function arka(){
    +(c.a?'<p class="pair" lang="ru">'+esc(c.a)+'</p>':'')
    +halTablo(c.q)
    +(c.r?'<div class="ex"><span class="r" lang="ru">'+esc(c.r)+'</span><span class="t">'+esc(c.rt)+'</span></div>':'')
-   +'<a class="more" href="k/'+encodeURIComponent(c.s)+'.html">Maddenin tamamı →</a>'
+   +(c.bag===false?'':'<a class="more" href="k/'+encodeURIComponent(c.s)+'.html">Maddenin tamamı →</a>')
    +'<div class="not"><button data-n="0" class="n0">Bilmedim</button><button data-n="1" class="n1">Zorlandım</button><button data-n="2" class="n2">Bildim</button></div>';
   B.hidden=false;
   B.querySelectorAll(".not button").forEach(function(b){b.addEventListener("click",function(){notVer(+b.dataset.n)})});
 }
 function notVer(n){
   var c=simdiki,d=D.kart[c.s];
-  if(!d){d=D.kart[c.s]={b:0,d:GUN};D.yeniSay++}
+  if(!d){d=D.kart[c.s]={b:0,d:GUN};if(!c.benim)D.yeniSay++}
   if(n===0){d.b=1;d.d=GUN;tekrar.push({c:c,n:3})}
   else if(n===1){d.b=Math.max(1,d.b);d.d=GUN+1}
   else{d.b=Math.min(d.b+1,ARALIK.length-1);d.d=GUN+ARALIK[d.b]}
@@ -66,6 +72,7 @@ function notVer(n){
 }
 var h=$("#hedef");if(h){h.value=D.hedef;h.addEventListener("change",function(){D.hedef=Math.max(1,Math.min(100,+h.value||15));kaydet();oturum=[];kartGoster()})}
 var y=$("#yon");if(y){y.value=D.yon;y.addEventListener("change",function(){D.yon=y.value;kaydet();kartGoster()})}
+var yb=$("#yalniz-benim");if(yb){yb.checked=!!D.yalnizBenim;yb.addEventListener("change",function(){D.yalnizBenim=yb.checked;kaydet();oturum=[];tekrar=[];kartGoster()})}
 /* ---------- kısa test ---------- */
 var T=null;
 function testBasla(){

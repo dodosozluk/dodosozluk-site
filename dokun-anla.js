@@ -94,6 +94,7 @@
   h += `<div class="acts">`;
   if (o.u) h += `<a class="da-btn pri" href="${SOZLUK_ADRES + encodeURIComponent(o.u)}.html">Sözlükte aç</a>`;
   h += `<button class="da-btn" type="button" data-act="kart" aria-pressed="${kayitli}">${kayitli ? "Kartlarımda ✓" : "Kartlarıma ekle"}</button>`;
+  if (kayitli) h += `<a class="da-btn da-kl" href="/yds-calis.html">Kartlarım →</a>`;
   if (sesVar) h += `<button class="da-btn" type="button" data-act="ses">Dinle</button>`;
   h += `</div>`;
   pop.innerHTML = h; pop.hidden = false;
@@ -136,6 +137,8 @@
    kartKaydet(k);
    const v = kartVar(acik.o.l);
    b.setAttribute("aria-pressed", v); b.textContent = v ? "Kartlarımda ✓" : "Kartlarıma ekle";
+   const kl = pop.querySelector(".da-kl");
+   if (v && !kl) b.insertAdjacentHTML("afterend", `<a class="da-btn da-kl" href="/yds-calis.html">Kartlarım →</a>`); else if (!v && kl) kl.remove();
    isaretle();
    document.dispatchEvent(new CustomEvent("dodo-kartlar-degisti"));
   }
