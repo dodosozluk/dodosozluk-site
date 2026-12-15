@@ -1,0 +1,1 @@
+ARAP("r-2219",[["цунами","цунами","tsunami","",43],["цукат","цукат","şekerlenmiş meyve kabuğu","",10],["цуг","цуг","(eski) atların peş peşe koşulması: цу́гом = art arda, peş peşe","",10],["цуцик","цуцик","(halk dili, sevgi) enik, köpek yavrusu","",10]]);

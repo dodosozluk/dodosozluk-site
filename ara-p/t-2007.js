@@ -1,0 +1,1 @@
+ARAP("t-2007",[["ухать","ухать","1) (baykuş) ötmek; (patlama, top) gümlemek; 2) 'uh!' diye bağırmak; 3) (konuşma dili) birden fırlatıp atmak, boca etmek;","",10],["ухнуть","ухнуть","1) (baykuş) ötmek; (patlama, top) gümlemek; 2) 'uh!' diye bağırmak; 3) (konuşma dili) birden fırlatıp atmak, boca etmek;","ухать",10]]);

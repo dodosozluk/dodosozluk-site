@@ -1,0 +1,1 @@
+ARAP("t-1799",[["картавый","картавый","r sesini söyleyemeyen (gırtlaktan r'li)","",10],["картавость","картавость","r harfini söyleyememe, peltek (r) konuşma","",10],["картавить","картавить","'r' sesini bozuk (gırtlaktan) söylemek","",10]]);

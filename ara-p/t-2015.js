@@ -1,0 +1,1 @@
+ARAP("t-2015",[["обследование","обследование","muayene, inceleme, check-up","",20],["диспансеризация","диспансеризация","periyodik sağlık taraması, check-up","",10],["высоченный","высоченный","(konuşma) upuzun, yüksek mi yüksek","",10],["анчар","анчар","upas ağacı (zehirli ağaç)","",10]]);

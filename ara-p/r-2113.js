@@ -1,0 +1,1 @@
+ARAP("r-2113",[["хна","хна","kına","",10],["хны","хны","(yalnız deyimde) хоть бы хны = vız gelir, umurunda bile değil","",10],["хныканье","хныканье","(konuşma dili) mızırdanma, sızlanma","",10],["хныкать","хныкать","(konuşma dili) 1. mızıldanmak, sızlanarak ağlamak; 2. (mecaz) sızlanmak, yakınıp durmak","",10]]);

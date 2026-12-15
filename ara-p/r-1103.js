@@ -1,0 +1,1 @@
+ARAP("r-1103",[["лгун","лгун","yalancı","",10],["лганье","лганье","(konuşma) yalancılık, yalan dolan","",10],["лгать","лгать","yalan söylemek","",10],["солгать","солгать","yalan söylemek","лгать",12],["налгать","налгать","(bir sürü) yalan söylemek, yalan uydurmak","лгать",12]]);

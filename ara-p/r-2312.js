@@ -1,0 +1,1 @@
+ARAP("r-2312",[["чмокать","чмокать","(konuşma dili) şapırdatarak öpmek, öpücük kondurmak; dudak şapırdatmak","",10],["чмокнуть","чмокнуть","(konuşma dili) şapırdatarak öpmek, öpücük kondurmak; dudak şapırdatmak","чмокать",10]]);

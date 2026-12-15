@@ -1,0 +1,25 @@
+{
+  "name": "Dodo Sözlük: Sözlükten fazlası",
+  "short_name": "Dodo Sözlük",
+  "description": "Sözlükten fazlası: ayrıntılı sözlük, dersler, YDS hazırlık ve kelime oyunları.",
+  "lang": "tr",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F6F1E5",
+  "theme_color": "#F6F1E5",
+  "icons": [
+    {
+      "src": "/ikon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/ikon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

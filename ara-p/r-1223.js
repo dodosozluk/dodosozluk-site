@@ -1,0 +1,1 @@
+ARAP("r-1223",[["мчаться","мчаться","çok hızlı gitmek, koşmak, uçarcasına ilerlemek; (zaman) su gibi akmak","",12],["мчать","мчать","1) (birini, bir şeyi) çok hızlı götürmek; 2) (konuşma dili) son hızla gitmek (= мчаться)","",10]]);

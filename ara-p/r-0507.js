@@ -1,0 +1,1 @@
+ARAP("r-0507",[["езда","езда","sürüş, gidiş (araçla)","",10],["ездовой","ездовой","koşum (hayvanı), kızak / araba çeken","",10],["ездок","ездок","binici, yolcu; (konuşma) я туда не ездок = oraya bir daha gitmem","",10],["ездка","ездка","sefer, gidiş (yük taşıma)","",10],["ездить","ездить","araçla gitmek (çok yönlü: gidip gelme, alışkanlık, genel olarak)","",10]]);

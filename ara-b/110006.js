@@ -1,1 +1,1 @@
-ARAB("110006",[["şimdiki zaman, я","şimdiki/gelecek zaman, я"],{"лажу":[[35212,0,2],[41192,1,2]]}]);
+ARAB("110006",[["şimdiki zaman, я","şimdiki/gelecek zaman, я"],{"лажу":[[40052,0,2],[46032,1,2]]}]);

@@ -1,0 +1,1 @@
+ARAP("r-1909",[["уйма","уйма","(konuşma) bir yığın, sürüsüne bereket","",20],["уйгурский","уйгурский","Uygur, Uygurca","",10],["уйгуры","уйгуры","Uygurlar","",10],["уйти","уйти","gitmek, ayrılmak (bir yerden); gitmek, ayrılmak; (zaman, para) harcanmak, gitmek; (cevaptan, sorumluluktan) kaçmak","уходить",70]]);

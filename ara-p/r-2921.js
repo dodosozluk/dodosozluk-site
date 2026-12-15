@@ -1,0 +1,1 @@
+ARAP("r-2921",[["эхо","эхо","yankı","",24],["эх","эх","ah! eh!","",10],["эх-ма","эх-ма","(halk dili) eh be!, hey gidi!","",10],["эхолот","эхолот","iskandil (yankıyla derinlik ölçer), balık bulucu","",10]]);

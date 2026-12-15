@@ -1,0 +1,1 @@
+ARAP("r-1630",[["рюкзак","рюкзак","sırt çantası","",10],["рюмка","рюмка","kadeh (küçük, ayaklı)","",10],["рюмочка","рюмочка","(sevgiyle) küçük kadeh","",10],["рюш","рюш","fırfır, büzgülü süs şeridi","",10],["рюмочная","рюмочная","kadehle votka satılan küçük meyhane","",10],["рюха","рюха","gorodki oyununda devrilecek tahta takoz","",10]]);

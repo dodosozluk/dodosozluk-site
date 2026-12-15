@@ -1,0 +1,1 @@
+ARAP("r-2027",[["фырканье","фырканье","burnundan solumak, pufurdama; (mecaz) dudak bükme","",10],["фыркать","фыркать","1. (at) burnundan solumak, pufurdamak; 2. (konuşma dili) (alaycı) burun kıvırıp gülmek; 3. (mecaz) homurdanmak, her şeye","",10],["фыркнуть","фыркнуть","(bir kez) pufurdamak, burnundan solumak; (mecaz) burun kıvırıp gülmek / söylenmek","",10]]);

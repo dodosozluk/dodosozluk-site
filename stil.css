@@ -187,3 +187,9 @@ button.ana:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .d-unite ol{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-direction:column;gap:6px}
 .d-unite li a{display:inline-flex;gap:10px;align-items:baseline;text-decoration:none;font-weight:500}
 .d-no{font-size:12px;color:var(--muted);min-width:2.5em}.d-yakinda{font-style:italic}
+/* DUZELTME_V1 */
+.gizli{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.sayfalar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0;font-size:14px}
+.sayfalar span{color:var(--muted);margin-right:4px}
+.sayfalar a,.sayfalar b{min-width:34px;text-align:center;padding:5px 9px;border:1px solid var(--line);border-radius:8px;background:var(--paper);text-decoration:none}
+.sayfalar b{background:var(--ink);color:var(--paper);border-color:var(--ink)}

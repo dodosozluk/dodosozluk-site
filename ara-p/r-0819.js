@@ -1,0 +1,1 @@
+ARAP("r-0819",[["иудейский","иудейский","Yahudi (din)","",10],["иудаизм","иудаизм","Yahudilik","",10],["иудеи","иудеи","Yahudiler (din bakımından), Musevîler","",10],["иудушка","иудушка","(mecaz, küçümseyici) ikiyüzlü, dalkavuk hain","",10],["иудаистский","иудаистский","Yahudilikle ilgili, Yahudi dinine ait","",10]]);

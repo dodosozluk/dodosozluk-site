@@ -1,0 +1,1 @@
+ARAP("r-0304",[["где","где","nerede; (bağlaç) -diği yer","",95],["где-то","где-то","bir yerde; aşağı yukarı","",33],["где-нибудь","где-нибудь","bir yerde, herhangi bir yerde","",22],["где-либо","где-либо","herhangi bir yerde (kitabi)","",20]]);

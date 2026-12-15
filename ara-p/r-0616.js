@@ -1,0 +1,1 @@
+ARAP("r-0616",[["жрец","жрец","(pagan) rahip, kâhin","",20],["жребий","жребий","kura; kader","",10],["жреческий","жреческий","kâhinlere ait, rahip (pagan)","",10],["жрать","жрать","(hayvan) yemek, yutmak; (insan için, kaba) tıkınmak, yemek","",10],["сожрать","сожрать","(hayvan) yemek, yutmak; (insan için, kaba) tıkınmak, yemek","жрать",10]]);

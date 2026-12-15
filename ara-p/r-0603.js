@@ -1,0 +1,1 @@
+ARAP("r-0603",[["жгучий","жгучий","yakıcı; şiddetli","",10],["жгут","жгут","turnike, kanı durduran bağ; burma (tel, kumaş)","",10],["жгутик","жгутик","(biyoloji) kamçı; küçük burgu şerit","",10],["жгутиковый","жгутиковый","(biyoloji) kamçılı","",10],["жгучесть","жгучесть","yakıcılık, acılık; (mecaz) şiddet, keskinlik","",10]]);

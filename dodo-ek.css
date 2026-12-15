@@ -1,0 +1,102 @@
+/* Dodo Sözlük: site geliştirme ek stilleri (v1, 13 Ara 2026). stil.css'ten SONRA bağlanır. */
+.atla{position:absolute;left:-9999px;top:8px}
+.atla:focus{left:16px;z-index:30;background:var(--paper);color:var(--ink);border:2px solid var(--blue);border-radius:8px;padding:8px 12px}
+nav a[aria-current=page]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:6px}
+nav a.nav-yds{color:var(--accent);font-weight:600}
+@media (max-width:520px){nav{flex-wrap:wrap;gap:8px 14px}}
+/* Telefonda örnek cümlenin ses düğmesi tüm satırı kaplamasın */
+.ex .btn-ses{align-self:flex-start;margin:2px 0 0}
+/* Ana sayfa: YDS hazırlık kutusu */
+.yds-giris{display:grid;grid-template-columns:1fr auto;gap:14px 20px;align-items:center;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:16px 18px}
+.yds-giris h2{font-family:var(--ru);font-size:21px;margin:0 0 4px}
+.yds-giris p{margin:0;color:var(--muted)}
+.yds-giris .dugmeler{display:flex;flex-wrap:wrap;gap:8px}
+@media (max-width:620px){.yds-giris{grid-template-columns:1fr}}
+a.dugme{display:inline-block;text-decoration:none;font-weight:600;font-size:14px;border-radius:8px;padding:9px 14px;border:1.5px solid var(--line);color:var(--ink);background:var(--bg)}
+a.dugme.ana{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+a.dugme:hover{border-color:var(--blue)}a.dugme.ana:hover{opacity:.9}
+a.dugme:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+/* YDS hazırlık sayfası */
+.gerisayim{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media (max-width:520px){.gerisayim{grid-template-columns:1fr}}
+.gerisayim div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.gerisayim b{font-size:28px;line-height:1.1}.gerisayim span{color:var(--muted);font-size:14px}
+.gerisayim .yakin{border-color:var(--accent)}.gerisayim .yakin b{color:var(--accent)}
+ol.yol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;counter-reset:adim}
+ol.yol li{counter-increment:adim;position:relative;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px 14px 60px;display:flex;flex-direction:column;gap:6px}
+ol.yol li::before{content:counter(adim);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;display:flex;align-items:center;justify-content:center}
+ol.yol li.bitti::before{content:"✓";background:#2E7D4F;color:#fff}
+ol.yol h3{margin:0;font-size:17px}ol.yol p{margin:0}
+ol.yol .durum{font-size:13px;color:var(--muted)}ol.yol .durum:empty{display:none}
+.agirlik{display:flex;flex-direction:column;gap:8px}
+.agirlik .satir{display:grid;grid-template-columns:110px 1fr 46px;gap:10px;align-items:center;font-size:14px}
+.agirlik .cubuk{height:10px;border-radius:999px;background:var(--line);overflow:hidden}
+.agirlik .cubuk i{display:block;height:100%;background:var(--blue)}
+.agirlik .satir b{text-align:right}
+.agirlik small{color:var(--muted)}
+.bag-kart{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.bag-kart div{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.bag-kart b{font-size:16px}.bag-kart span{color:var(--muted);font-size:14px}
+.not-kutu{font-size:13px;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
+/* YDS hazırlık alt menüsü: hazırlık sayfası, dersler, ders sayfaları ve araç sayfalarında üst menünün altında */
+.alt-menu{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;background:var(--paper);border:1px solid var(--line);border-radius:10px;font-size:14px}
+.alt-menu .alt-bas{font-weight:600;color:var(--accent);margin-right:4px}
+.alt-menu a{text-decoration:none;color:var(--ink);border-radius:999px;padding:4px 12px;border:1px solid transparent}
+.alt-menu a:hover{border-color:var(--line)}
+.alt-menu a[aria-current=page]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.alt-menu a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* ===== Telefon düzeni (620 px ve altı) ===== */
+@media (max-width:620px){
+  body{font-size:16px}
+  .top{gap:10px}
+  .top nav{order:2;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;gap:6px;margin:0 -16px;padding:2px 16px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .top nav::-webkit-scrollbar{display:none}
+  .top nav a{flex:none;padding:9px 14px;border-radius:999px;background:var(--paper);border:1px solid var(--line);white-space:nowrap}
+  .top nav a[aria-current=page]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);text-decoration:none}
+  .top .search{order:3}
+  .alt-menu{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;border-radius:0;border-left:0;border-right:0}
+  .alt-menu::-webkit-scrollbar{display:none}
+  .alt-menu a,.alt-menu .alt-bas{flex:none;white-space:nowrap}
+  .alt-menu a{padding:8px 12px}
+  footer{line-height:2.1}
+  footer a{padding:4px 0}
+  /* Tablolar telefonda kart gibi alt alta (etiketleri dodo-ek.js yazar) */
+  table.yigin thead{display:none}
+  table.yigin,table.yigin tbody,table.yigin tr,table.yigin td{display:block;width:100%}
+  table.yigin tr{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:0 0 8px;background:var(--paper)}
+  table.yigin td{border:0!important;padding:3px 0!important;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;white-space:normal!important}
+  table.yigin td::before{content:attr(data-l);color:var(--muted);font-family:var(--ui);font-size:12.5px;font-weight:600}
+  table.yigin td:empty{display:none}
+  table.yigin td[data-l=""]{grid-template-columns:1fr}
+  /* Dersler listesi: ünite başlığına dokununca açılır */
+  .d-unite.kapali>ol{display:none}
+  .d-unite>h2.ac-kapa{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .d-unite>h2.ac-kapa::after{content:"+";font-family:var(--ui);font-size:22px;color:var(--muted)}
+  .d-unite:not(.kapali)>h2.ac-kapa::after{content:"−"}
+  .d-unite>h2 small{font-family:var(--ui);font-size:13px;color:var(--muted);font-weight:500;margin-left:auto}
+}
+/* Telefonda yukarı kaydırıp arama düğmesi */
+.ara-dugme{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;border:0;border-radius:999px;background:var(--ink);color:var(--paper);font:inherit;font-weight:600;font-size:15px;padding:12px 18px;box-shadow:0 6px 20px rgba(0,0,0,.18);cursor:pointer}
+.ara-dugme[hidden]{display:none}
+@media (min-width:621px){.ara-dugme{display:none}}
+
+/* ===== Geniş ekran düzeni (1100 px ve üstü) ===== */
+@media (min-width:1100px){
+  body{font-size:16px}
+  .wrap:has(.today),.wrap:has(ol.yol),.wrap:has(.oyun-sec),.wrap:has(.d-unite),.wrap:has(article.entry){max-width:1080px}
+  /* Ana sayfa: günün kelimesi ve sayılar yan yana, kart ızgarası geniş */
+  .today{grid-template-columns:2fr 1fr}
+  .pmap{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+  /* Dersler: üniteler iki sütun */
+  main:has(.d-unite)>.block{display:grid;grid-template-columns:1fr 1fr;gap:8px 32px;align-items:start}
+  main:has(.d-unite)>.block>:not(.d-unite){grid-column:1/-1}
+  /* Sözlük maddesi: madde solda, aynı kökten / kalıplar sağda */
+  main:has(>article.entry){display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:28px;align-items:start}
+  main:has(>article.entry)>article.entry{grid-column:1;grid-row:1/span 20}
+  main:has(>article.entry)>:not(article.entry){grid-column:2}
+  main:has(>article.entry) .pmap{grid-template-columns:1fr}
+  /* Hazırlık sayfası: adımlar iki sütun */
+  ol.yol{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  /* Ders sayfası: okuma genişliği biraz artar */
+  .wrap:has(article.ders){max-width:860px}
+}

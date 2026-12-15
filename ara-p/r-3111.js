@@ -1,0 +1,1 @@
+ARAP("r-3111",[["ял","ял","(denizcilik) filika, kürekli gemi sandalı","",10],["яловый","яловый","kısır, doğurmamış (inek); dana derisinden","",10],["ялик","ялик","sandal, küçük kürekli kayık","",10]]);

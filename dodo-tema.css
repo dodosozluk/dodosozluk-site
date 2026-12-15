@@ -1,0 +1,61 @@
+/* Dodo Sözlük görsel dili v1 (13 Ara 2026): resimli sözlük çizimleriyle aynı dil.
+   Krem zemin, koyu gri ince çizgi, soluk pastel renkler, düz renk, gölgesiz, sakin kontrast.
+   Başlık: Montserrat (kalın). Metin: Poppins. Rusça: PT Serif (Poppins'te Kiril harfi yok).
+   stil.css ve dodo-ek.css'ten SONRA bağlanır. Yazı tipleri sitenin kendi fontlar/ klasöründen gelir (KURULUM 4c-4). */
+:root{
+  --bg:#F6F1E5; --paper:#FBF8F1; --ink:#2B2724; --muted:#6B6259; --line:#DED8CD;
+  --accent:#BA6C56; --accent-soft:#F2E1D8;          /* toprak kırmızısı (terra) */
+  --blue:#4F6F80; --blue-soft:#E3EBEE;              /* soluk mavi */
+  --sage:#8FA88C; --sage-soft:#E6EDE2;               /* adaçayı yeşili */
+  --mustard:#D6AE5A; --mustard-soft:#F5EBD3;        /* hardal */
+  --earth:#8B6B50;                                   /* toprak kahve */
+  --draft:#9A7A2E; --draft-soft:#F5EBD3; --yel:#E9CF8C;
+  --ru:"PT Serif",Georgia,"Times New Roman",serif;
+  --ui:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --baslik:"Montserrat","Poppins",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#23201C; --paper:#2C2824; --ink:#EFE8DC; --muted:#B3A99C; --line:#433D36;
+  --accent:#D99A84; --accent-soft:#3D2C25; --blue:#A9C2CF; --blue-soft:#2A3337;
+  --sage:#A9C0A5; --sage-soft:#2C3529; --mustard:#E2C27A; --mustard-soft:#3A3222;
+  --earth:#C4A486; --draft:#E2C27A; --draft-soft:#3A3222; --yel:#8F7A45}}
+body{font-family:var(--ui);letter-spacing:0}
+/* Başlıklar Montserrat; Rusça başlıklar (lang=ru) Rusça yazı tipinde kalır */
+h1,h2,h3,.eyebrow,.brand b,.wod .eyebrow,.oyun h2,.yds-giris h2{font-family:var(--baslik);font-weight:700}
+h1[lang=ru],h2[lang=ru],.word,.kw,.soru-b,.tur-soru,.pmap b[lang=ru]{font-family:var(--ru)}
+h1{letter-spacing:-.01em}
+.eyebrow{letter-spacing:.06em;color:var(--earth)}
+/* Kartlar: düz renk, ince çizgi, gölge yok */
+.entry,.wod,.stat,.oyun,.kartyer,.cta,.d-terim,.gerisayim div,ol.yol li,.bag-kart div,.yds-giris,.alt-menu,.sonuc,.pmap a{
+  background:var(--paper);border:1px solid var(--line);box-shadow:none}
+.sonuc{box-shadow:0 6px 18px rgba(43,39,36,.08)}
+.entry::before,.kartyer::before{background:var(--sage);opacity:.8}
+/* Etiketler pastel */
+.t-sov{background:var(--blue-soft);color:var(--blue)}
+.t-nesov{background:var(--accent-soft);color:var(--accent)}
+.t-yds,.t-yakinda{background:var(--mustard-soft);color:#6E5520}
+.t-lvl{background:var(--sage-soft);color:#4E6A4B}
+.chip{background:var(--bg)} .chip .tr{color:var(--accent)}
+/* Düğmeler: koyu gri, yumuşak köşe */
+button.ana,a.dugme.ana,button.dugme.ana,.cta a.ana,.ara-dugme{background:var(--ink);color:var(--paper);border-radius:999px}
+a.dugme,button.dugme{border-radius:999px}
+.opts button.ok,.secenek button.ok{border-color:var(--sage);background:var(--sage-soft)}
+.opts button.no,.secenek button.no{border-color:var(--accent);background:var(--accent-soft)}
+.adim-cubugu .adim-tamamla.tamamlandi,ol.yol li.bitti::before,.tamam-rozet,.ilerleme-dolgu{background:var(--sage);border-color:var(--sage)}
+ol.yol li::before{background:var(--mustard-soft);color:#6E5520}
+.agirlik .cubuk i{background:var(--sage)}
+.gerisayim .yakin{border-color:var(--accent)}
+/* Uyarı ve ipucu kutuları */
+.d-tuzak{background:var(--mustard-soft);border-left-color:var(--mustard)}
+.d-ipucu{background:var(--sage-soft)}
+/* Taban çizgisi: çizimlerdeki zemin şeridi gibi, bölümlerin altında ince bir çizgi */
+footer{border-top:1px solid var(--line)}
+.block>.eyebrow{padding-bottom:6px;border-bottom:1px solid var(--line)}
+/* Ana menü */
+nav a{color:var(--ink)} nav a:hover{color:var(--accent)}
+a{color:var(--blue)}
+/* Oyunlar sayfası */
+.klavye button.var{background:var(--sage-soft);border-color:var(--sage)}
+.esle button.secili{border-color:var(--blue);background:var(--blue-soft)}
+.izgara td.d{border-color:var(--ink)}
+.izgara td.dogru input{color:#4E6A4B}

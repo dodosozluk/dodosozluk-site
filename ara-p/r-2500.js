@@ -1,0 +1,1 @@
+ARAP("r-2500",[["щавель","щавель","kuzukulağı","",22],["щавелевый","щавелевый","kuzukulağı; (kimya) oksalik","",10],["щадить","щадить","acımak, esirgemek","",10],["пощадить","пощадить","1. acımak, bağışlamak, canını bağışlamak; 2. esirgemek, özen göstermek, (birini) korumak","щадить",14]]);

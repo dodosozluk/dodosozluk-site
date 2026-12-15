@@ -1,0 +1,33 @@
+/* Dodo Sözlük · dokun-anla okuma. Renkler sitenin kendi değişkenleriyle değiştirilebilir. */
+:root{--da-bg:light-dark(#ffffff,#0c1428);--da-ink:light-dark(#111a33,#eef2fb);--da-soft:light-dark(#4a5470,#aab4cc);--da-blue:light-dark(#0b3fa6,#6f9bff);--da-red:light-dark(#d8121c,#ff5a60);--da-mist:light-dark(#eef3ff,#141f3b);--da-line:light-dark(#d5ddef,#2a3a63);--da-hl:light-dark(#fff1b8,#4a3d0a);--da-saved:light-dark(#0b7a3b,#5fd391)}
+.da-btn{font:inherit;font-weight:700;border:1px solid var(--da-line);background:var(--da-mist);color:var(--da-ink);border-radius:10px;padding:7px 12px;cursor:pointer}
+.da-btn:hover{border-color:var(--da-blue)}
+.da-btn.pri{background:var(--da-blue);color:#fff;border-color:var(--da-blue)}
+.da-btn[aria-pressed=true]{background:var(--da-saved);border-color:var(--da-saved);color:#fff}
+.da-w{cursor:pointer;border-radius:5px;padding:0 1px;text-decoration:underline dotted color-mix(in srgb,var(--da-blue) 45%,transparent);text-underline-offset:5px;text-decoration-thickness:1.5px}
+.da-w:hover,.da-w:focus-visible{background:var(--da-hl);outline:none}
+.da-w.on{background:var(--da-hl);text-decoration-color:var(--da-red)}
+.da-w.saved{text-decoration:underline solid var(--da-saved);text-decoration-thickness:2px}
+.da-pop{position:absolute;z-index:20;width:min(380px,calc(100vw - 24px));background:var(--da-bg);color:var(--da-ink);border:1px solid var(--da-line);border-radius:16px;box-shadow:0 12px 40px rgba(10,20,50,.22);padding:14px 16px 12px}
+.da-pop[hidden]{display:none}
+.da-pop .head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.da-pop .form{font-family:"PT Serif",Georgia,serif;font-size:26px;font-weight:700;line-height:1.1}
+.da-pop .close{font:inherit;font-size:22px;line-height:1;border:0;background:none;color:var(--da-soft);cursor:pointer;padding:2px 4px}
+.da-pop .lemma{margin:4px 0 0;color:var(--da-soft)}
+.da-pop .lemma b{font-family:"PT Serif",Georgia,serif;font-size:19px;color:var(--da-ink)}
+.da-pop dl{margin:10px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px}
+.da-pop dt{font-weight:800;color:var(--da-soft);font-size:13px;text-transform:uppercase;letter-spacing:.03em;padding-top:2px}
+.da-pop dd{margin:0}
+.da-pop dd ol{margin:0;padding-left:18px}
+.da-pop .ru{font-family:"PT Serif",Georgia,serif}
+.da-pop .note{margin:10px 0 0;background:var(--da-mist);border-radius:10px;padding:8px 10px;font-size:15px}
+.da-pop details{margin:8px 0 0;font-size:15px}
+.da-pop summary{cursor:pointer;font-weight:700;color:var(--da-blue)}
+.da-pop .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.da-pop .acts a.da-btn{text-decoration:none}
+.da-backdrop{display:none}
+@media (max-width:640px){
+ .da-pop{position:fixed;left:0!important;right:0;bottom:0;top:auto!important;width:100%;max-height:75vh;overflow:auto;border-radius:18px 18px 0 0;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+ .da-backdrop{position:fixed;inset:0;background:rgba(5,10,25,.35);z-index:19}
+ .da-backdrop.on{display:block}
+}

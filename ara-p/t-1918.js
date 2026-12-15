@@ -1,0 +1,1 @@
+ARAP("t-1918",[["цунами","цунами","tsunami","",43],["лицейский","лицейский","lise(ye ait); (tarihsel) Tsarskoye Selo Lisesi'ne ait","",10],["цыганочка","цыганочка","çingene kızı; 'Tsıganoçka' (Rus çingene dansı)","",10]]);

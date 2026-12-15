@@ -1,0 +1,1 @@
+ARAP("r-0515",[["епископ","епископ","piskopos","",10],["епархия","епархия","piskoposluk bölgesi","",10],["епархиальный","епархиальный","piskoposluk bölgesi","",10],["епископский","епископский","piskoposa ait","",10],["епитимья","епитимья","(din) kefaret cezası (Ortodoks kilisesinde)","",10],["епанча","епанча","(tarih) yağmurluk, kolsuz geniş pelerin","",10]]);

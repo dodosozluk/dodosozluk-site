@@ -1,0 +1,1 @@
+ARAP("r-2421",[["шхуна","шхуна","uskuna (yelkenli gemi)","",10],["шхеры","шхеры","kayalık adacıklar (İskandinav, Fin kıyıları)","",10],["шхерный","шхерный","(coğrafya) kayalık adacıklara ait","",10]]);

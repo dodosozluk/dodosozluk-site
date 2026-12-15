@@ -1,0 +1,1 @@
+ARAP("t-1802",[["щи","щи","şçi (lahana çorbası)","",10],["мотороллер","мотороллер","skuter, motorlu scooter","",10],["самокат","самокат","scooter, trotinet","",10],["самокатчик","самокатчик","scooter sürücüsü; (tarihî) bisikletli asker","",10]]);

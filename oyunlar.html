@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rusça kelime oyunları: adam asmaca, çapraz bulmaca | Dodo Sözlük</title>
+<meta name="description" content="Rusça kelimelerle oyunlar: adam asmaca, çapraz bulmaca, fiil türü eşini bulma ve kelime eşleştirme. Ekranda Rusça klavye var, kayıt gerekmez.">
+<link rel="canonical" href="https://dodosozluk.com/oyunlar.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dodo Sözlük">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Rusça kelime oyunları">
+<meta property="og:description" content="Adam asmaca, çapraz bulmaca, fiil türü eşi ve kelime eşleştirme: Rusça kelimeleri oynayarak öğren.">
+<meta property="og:url" content="https://dodosozluk.com/oyunlar.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="fontlar/fontlar.css">
+<link rel="stylesheet" href="stil.css">
+<link rel="stylesheet" href="dodo-ek.css">
+<link rel="stylesheet" href="dodo-tema.css">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" href="favicon-180.png">
+<style>
+.oyun-sec{display:flex;flex-wrap:wrap;gap:6px}
+.oyun-sec button,.seviye button{font:inherit;font-size:14px;font-weight:500;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;min-height:38px}
+.oyun-sec button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.seviye{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+.seviye button{font-size:13px;padding:4px 12px;min-height:32px}
+.seviye button[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.oyun{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.oyun[hidden]{display:none}
+.oyun h2{margin:0;font-size:19px}
+.ipucu-k{color:var(--muted);margin:0}.ipucu-k b{color:var(--ink)}
+.skor{font-size:13px;color:var(--muted)}
+/* klavye */
+.klavye{display:flex;flex-direction:column;gap:5px;user-select:none}
+.klavye div{display:flex;justify-content:center;gap:4px}
+.klavye button{font-family:var(--ru);font-size:17px;flex:1 1 0;max-width:42px;min-width:0;height:44px;padding:0;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);cursor:pointer}
+.klavye button:hover:not(:disabled){border-color:var(--blue)}
+.klavye button.var{background:color-mix(in srgb,#2E7D4F 18%,var(--paper));border-color:#2E7D4F}
+.klavye button.yok{opacity:.35}
+.klavye button.genis{max-width:84px;flex:2 1 0;font-family:var(--ui);font-size:13px}
+/* adam asmaca */
+.asmaca{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center}
+@media (max-width:520px){.asmaca{grid-template-columns:96px 1fr}}
+.asmaca svg{width:100%;height:auto}
+.asmaca svg *{stroke:var(--ink);stroke-width:4;fill:none;stroke-linecap:round}
+.asmaca svg .p{opacity:0;transition:opacity .2s}.asmaca svg .p.g{opacity:1}
+.kelime{display:flex;flex-wrap:wrap;gap:6px;font-family:var(--ru);font-size:28px;font-weight:700}
+.kelime span{display:inline-flex;justify-content:center;min-width:26px;border-bottom:3px solid var(--line);line-height:1.2}
+.kelime span.ac{border-color:var(--blue)}
+.sonuc-k{font-size:15px;min-height:1.4em}
+.sonuc-k a{font-family:var(--ru);font-weight:700}
+.dugme-sira{display:flex;flex-wrap:wrap;gap:8px}
+button.dugme{font:inherit;font-weight:600;font-size:14px;border-radius:8px;padding:9px 14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:40px}
+button.dugme.ana{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+/* bulmaca */
+.bulmaca-alan{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:700px){.bulmaca-alan{grid-template-columns:1fr}}
+.izgara{overflow-x:auto}
+.izgara table{border-collapse:collapse}
+.izgara td{width:34px;height:34px;padding:0;position:relative}
+.izgara td.d{border:1.5px solid var(--ink);background:var(--paper)}
+.izgara td input{width:100%;height:100%;border:0;background:transparent;text-align:center;font-family:var(--ru);font-size:19px;font-weight:700;color:var(--ink);text-transform:lowercase;padding:0;caret-color:transparent}
+.izgara td input:focus{outline:none;background:var(--blue-soft)}
+.izgara td.yol input{background:color-mix(in srgb,var(--blue-soft) 55%,transparent)}
+.izgara td.dogru input{color:#2E7D4F}.izgara td.yanlis input{color:var(--accent)}
+.izgara td sup{position:absolute;left:2px;top:0;font-size:9px;color:var(--muted);pointer-events:none}
+.ipuclari{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:14px}
+@media (max-width:520px){.ipuclari{grid-template-columns:1fr}}
+.ipuclari ol{margin:4px 0 0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+.ipuclari li{cursor:pointer;border-radius:6px;padding:2px 6px}
+.ipuclari li.secili{background:var(--blue-soft)}
+.ipuclari li.tamam{color:var(--muted);text-decoration:line-through}
+.ipuclari b{font-size:13px}
+/* tür eşi + eşleştir */
+.tur-soru{font-family:var(--ru);font-size:30px;font-weight:700;margin:0}
+.secenek{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.secenek button{font-family:var(--ru);font-size:19px;padding:10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer;min-height:48px}
+.secenek button.ok{border-color:#2E7D4F;background:color-mix(in srgb,#2E7D4F 14%,var(--paper))}
+.secenek button.no{border-color:var(--accent);background:var(--accent-soft)}
+.esle{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.esle div{display:flex;flex-direction:column;gap:8px}
+.esle button{font:inherit;font-size:15px;padding:10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer;min-height:48px;text-align:center}
+.esle button[lang=ru]{font-family:var(--ru);font-size:18px}
+.esle button.secili{border-color:var(--blue);background:var(--blue-soft)}
+.esle button.bitti{opacity:.35;border-style:dashed;cursor:default}
+.esle button.salla{border-color:var(--accent)}
+@media (prefers-reduced-motion:no-preference){.esle button.salla{animation:salla .3s}@keyframes salla{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}}
+</style>
+<meta property="og:image" content="https://dodosozluk.com/og-gorsel.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dodo Sözlük: Sözlükten fazlası">
+<meta name="twitter:image" content="https://dodosozluk.com/og-gorsel.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#F6F1E5">
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<div class="wrap">
+<header class="top">
+<a class="brand" href="index.html"><img src="logo.png" alt="Dodo Sözlük" width="1121" height="211"></a>
+<nav aria-label="Ana menü"><a class="nav-yds" href="yds-hazirlik.html">YDS hazırlık</a><a href="yds-calis.html">Kartlar</a><a href="kokler.html">Ön ekler</a><a href="kaliplar.html">Kalıplar</a><a href="oyunlar.html" aria-current="page">Oyunlar</a></nav>
+<div class="search"><input id="q" type="search" placeholder="Rusça ya da Türkçe yazın: резать, kesmek…" aria-label="Sözlükte ara" autocomplete="off" data-kok=""><div id="sonuc" class="sonuc" hidden></div></div>
+</header>
+<main id="icerik">
+<section class="block">
+<h1>Kelime oyunları</h1>
+<p class="lead">Sözlükteki kelimelerle dört oyun. Kelimeler YDS sorularında en sık geçenlerden seçilir; zorluk arttıkça daha seyrek kelimeler gelir. Bilgisayarda kendi klavyeni, telefonda ekrandaki Rusça klavyeyi kullanabilirsin. Her kelimenin sözlük sayfasına oyunun sonunda tek dokunuşla gidersin.</p>
+<div class="oyun-sec" role="tablist" aria-label="Oyun seç">
+<button role="tab" aria-selected="true" aria-controls="o-asmaca" id="t-asmaca">Adam asmaca</button>
+<button role="tab" aria-selected="false" aria-controls="o-bulmaca" id="t-bulmaca">Çapraz bulmaca</button>
+<button role="tab" aria-selected="false" aria-controls="o-tur" id="t-tur">Tür eşini bul</button>
+<button role="tab" aria-selected="false" aria-controls="o-esle" id="t-esle">Eşleştir</button>
+</div>
+<div class="seviye" role="group" aria-label="Zorluk">Zorluk:
+<button type="button" data-s="0" aria-pressed="true">Kolay</button><button type="button" data-s="1" aria-pressed="false">Orta</button><button type="button" data-s="2" aria-pressed="false">Zor</button>
+</div>
+</section>
+
+<section class="oyun" id="o-asmaca" role="tabpanel" aria-labelledby="t-asmaca">
+<h2>Adam asmaca</h2>
+<p class="ipucu-k">Türkçesi: <b id="a-ipucu"></b> <span id="a-tur"></span></p>
+<div class="asmaca">
+<svg viewBox="0 0 120 140" aria-hidden="true">
+<line x1="10" y1="132" x2="70" y2="132"/><line x1="30" y1="132" x2="30" y2="10"/><line x1="30" y1="10" x2="85" y2="10"/><line x1="85" y1="10" x2="85" y2="26"/>
+<circle class="p" cx="85" cy="38" r="12"/><line class="p" x1="85" y1="50" x2="85" y2="86"/><line class="p" x1="85" y1="60" x2="70" y2="74"/><line class="p" x1="85" y1="60" x2="100" y2="74"/><line class="p" x1="85" y1="86" x2="72" y2="108"/><line class="p" x1="85" y1="86" x2="98" y2="108"/><line class="p" x1="78" y1="34" x2="82" y2="38"/>
+</svg>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div class="kelime" id="a-kelime" lang="ru" aria-live="polite"></div>
+<p class="sonuc-k" id="a-sonuc" aria-live="polite"></p>
+<p class="skor" id="a-hak"></p>
+</div>
+</div>
+<div class="klavye" id="a-klavye" lang="ru"></div>
+<div class="dugme-sira"><button class="dugme ana" type="button" id="a-yeni">Yeni kelime</button><button class="dugme" type="button" id="a-harf">Bir harf göster</button></div>
+<p class="skor" id="a-skor"></p>
+</section>
+
+<section class="oyun" id="o-bulmaca" role="tabpanel" aria-labelledby="t-bulmaca" hidden>
+<h2>Çapraz bulmaca</h2>
+<p class="ipucu-k">İpuçları Türkçe, cevaplar Rusça. Bir kareye dokun, harfi yaz; aynı kareye bir daha dokunursan yön değişir.</p>
+<div class="bulmaca-alan">
+<div class="izgara" id="b-izgara"></div>
+<div class="ipuclari"><div><b>Soldan sağa</b><ol id="b-yatay"></ol></div><div><b>Yukarıdan aşağıya</b><ol id="b-dikey"></ol></div></div>
+</div>
+<div class="klavye" id="b-klavye" lang="ru"></div>
+<div class="dugme-sira"><button class="dugme ana" type="button" id="b-kontrol">Kontrol et</button><button class="dugme" type="button" id="b-goster">Cevapları göster</button><button class="dugme" type="button" id="b-yeni">Yeni bulmaca</button></div>
+<p class="sonuc-k" id="b-sonuc" aria-live="polite"></p>
+</section>
+
+<section class="oyun" id="o-tur" role="tabpanel" aria-labelledby="t-tur" hidden>
+<h2>Tür eşini bul</h2>
+<p class="ipucu-k">Verilen fiilin öteki türdeki eşini seç. Bitmiş tür (СВ) gelirse bitmemiş türünü (НСВ), bitmemiş tür gelirse bitmiş türünü bul.</p>
+<p class="ipucu-k" id="tr-bilgi"></p>
+<p class="tur-soru" id="tr-soru" lang="ru"></p>
+<div class="secenek" id="tr-secenek" lang="ru"></div>
+<p class="sonuc-k" id="tr-sonuc" aria-live="polite"></p>
+<div class="dugme-sira"><button class="dugme ana" type="button" id="tr-yeni">Sonraki fiil</button></div>
+<p class="skor" id="tr-skor"></p>
+</section>
+
+<section class="oyun" id="o-esle" role="tabpanel" aria-labelledby="t-esle" hidden>
+<h2>Eşleştir</h2>
+<p class="ipucu-k">Soldaki Rusça kelimeyi sağdaki Türkçe anlamıyla eşleştir. Önce birine, sonra eşine dokun.</p>
+<div class="esle"><div id="e-ru" lang="ru"></div><div id="e-tr"></div></div>
+<p class="sonuc-k" id="e-sonuc" aria-live="polite"></p>
+<div class="dugme-sira"><button class="dugme ana" type="button" id="e-yeni">Yeni tur</button></div>
+</section>
+
+<p class="not-kutu">Kelimeler ve anlamlar Dodo Sözlük maddelerinden alınır. Oyun puanların yalnız bu cihazda tutulur.</p>
+</main>
+<footer>© 2026 Dodo Sözlük · Açıklamalar ve örnek cümleler bize aittir. <a href="hakkinda.html">Hakkında ve kaynaklar</a> · <a href="kosullar.html">Kullanım koşulları</a> · <a href="gizlilik.html">Gizlilik ve KVKK</a> · <a href="iletisim.html">İletişim</a></footer>
+</div>
+<script src="site.js" defer></script>
+<script src="oyun-veri.js"></script>
+<script>
+{
+const V=window.OYUN||{k:[],c:[]};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sayfa=w=>'k/'+encodeURIComponent(w.replace(/ё/g,'е'))+'.html';
+const rnd=n=>Math.floor(Math.random()*n);
+const karistir=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const SIRA=[['й','ц','у','к','е','н','г','ш','щ','з','х','ъ'],['ф','ы','в','а','п','р','о','л','д','ж','э'],['я','ч','с','м','и','т','ь','б','ю','ё']];
+const ANAHTAR='dodo-oyun-v1';
+let kayit={};try{kayit=JSON.parse(localStorage.getItem(ANAHTAR)||'{}')||{}}catch(e){kayit={}}
+const kaydet=()=>{try{localStorage.setItem(ANAHTAR,JSON.stringify(kayit))}catch(e){}};
+let seviye=Number(kayit.seviye)||0;
+const havuz=(min,max)=>V.k.filter(x=>x[4]===seviye&&x[0].length>=min&&x[0].length<=max);
+const turAd={isim:'isim',fiil:'fiil','sıfat':'sıfat',zarf:'zarf'};
+
+/* sekmeler */
+const sekmeler=[...document.querySelectorAll('.oyun-sec button')];
+function sekmeAc(b){sekmeler.forEach(x=>{const on=x===b;x.setAttribute('aria-selected',on);$(x.getAttribute('aria-controls')).hidden=!on});aktif=b.id;}
+let aktif='t-asmaca';
+sekmeler.forEach(b=>b.addEventListener('click',()=>{sekmeAc(b);try{history.replaceState(null,'','#'+b.id.slice(2))}catch(e){}}));
+const h=location.hash.slice(1);const ilk=sekmeler.find(b=>b.id==='t-'+h);if(ilk)sekmeAc(ilk);
+
+/* zorluk */
+const svb=[...document.querySelectorAll('.seviye button')];
+function seviyeGoster(){svb.forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.s)===seviye))}
+svb.forEach(b=>b.addEventListener('click',()=>{seviye=Number(b.dataset.s);kayit.seviye=seviye;kaydet();seviyeGoster();asmacaYeni();bulmacaYeni();turYeni();esleYeni()}));
+seviyeGoster();
+
+/* ekran klavyesi */
+function klavye(yer,bas,ekler){
+  yer.innerHTML=SIRA.map(r=>'<div>'+r.map(h=>'<button type="button" data-h="'+h+'">'+h+'</button>').join('')+'</div>').join('')+(ekler||'');
+  yer.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled)bas(b.dataset.h,b)});
+}
+
+/* ===== Adam asmaca ===== */
+const HAK=7;let A=null;
+const parcalar=[...document.querySelectorAll('.asmaca .p')];
+klavye($('a-klavye'),h=>asmacaTahmin(h));
+const esit=(a,b)=>a===b||(a==='е'&&b==='ё')||(a==='ё'&&b==='е');
+function asmacaYeni(){
+  const p=havuz(4,10);if(!p.length)return;const k=p[rnd(p.length)];
+  A={k,harf:new Set(),yanlis:0,bitti:false};
+  $('a-ipucu').textContent=k[2];$('a-tur').textContent='('+(turAd[k[3]]||k[3])+', '+k[0].length+' harf)';
+  $('a-sonuc').textContent='';$('a-klavye').querySelectorAll('button').forEach(b=>{b.disabled=false;b.className=''});
+  asmacaCiz();
+}
+function asmacaCiz(){
+  const w=A.k[0];let acik=0;
+  $('a-kelime').innerHTML=[...w].map(c=>{const g=A.bitti||[...A.harf].some(h=>esit(h,c));if(g)acik++;return '<span class="'+(g?'ac':'')+'">'+(g?esc(c):'&nbsp;')+'</span>'}).join('');
+  parcalar.forEach((p,i)=>p.classList.toggle('g',i<A.yanlis));
+  $('a-hak').textContent=A.bitti?'':'Kalan hak: '+(HAK-A.yanlis);
+  if(!A.bitti&&acik===w.length)asmacaBitir(true);
+}
+function asmacaTahmin(h){
+  if(!A||A.bitti||A.harf.has(h))return;A.harf.add(h);
+  const var_=[...A.k[0]].some(c=>esit(h,c));
+  const b=$('a-klavye').querySelector('[data-h="'+h+'"]');if(b){b.disabled=true;b.classList.add(var_?'var':'yok')}
+  if(!var_){A.yanlis++;if(A.yanlis>=HAK){asmacaBitir(false);return}}
+  asmacaCiz();
+}
+function asmacaBitir(ok){
+  A.bitti=true;asmacaCiz();
+  kayit.asmaca=kayit.asmaca||{k:0,o:0,seri:0};kayit.asmaca.o++;if(ok){kayit.asmaca.k++;kayit.asmaca.seri++}else kayit.asmaca.seri=0;kaydet();
+  $('a-sonuc').innerHTML=(ok?'Bildin! ':'Bu sefer olmadı. Kelime: ')+'<a href="'+sayfa(A.k[0])+'">'+esc(A.k[1])+'</a> = '+esc(A.k[2]);
+  $('a-klavye').querySelectorAll('button').forEach(b=>b.disabled=true);asmacaSkor();
+}
+function asmacaSkor(){const s=kayit.asmaca;$('a-skor').textContent=s?('Bu cihazda: '+s.o+' oyunda '+s.k+' kelime bildin. Üst üste: '+s.seri+'.'):''}
+$('a-yeni').addEventListener('click',asmacaYeni);
+$('a-harf').addEventListener('click',()=>{if(!A||A.bitti)return;const kalan=[...A.k[0]].filter(c=>![...A.harf].some(h=>esit(h,c)));if(!kalan.length)return;
+  if(A.yanlis+1>=HAK){$('a-sonuc').textContent='Harf göstermek bir hak yer; son hakkını korumak için kullanamazsın.';return}
+  A.yanlis++;asmacaTahmin(kalan[rnd(kalan.length)])});
+
+/* ===== Çapraz bulmaca ===== */
+let B=null,secili=null,yon='y';
+function bulmacaKur(){
+  const p=karistir(havuz(4,8));if(p.length<10)return null;
+  for(let deneme=0;deneme<30;deneme++){
+    const yer=new Map(),kel=[];const key=(r,c)=>r+','+c;
+    const koy=(w,r,c,d)=>{for(let i=0;i<w[0].length;i++){const rr=d==='d'?r+i:r,cc=d==='y'?c+i:c;yer.set(key(rr,cc),w[0][i])}kel.push({w,r,c,d})};
+    const uyar=(s,r,c,d)=>{let kes=0;const L=s.length;
+      const bR=d==='d'?r-1:r,bC=d==='y'?c-1:c,sR=d==='d'?r+L:r,sC=d==='y'?c+L:c;
+      if(yer.has(key(bR,bC))||yer.has(key(sR,sC)))return -1;
+      for(let i=0;i<L;i++){const rr=d==='d'?r+i:r,cc=d==='y'?c+i:c,v=yer.get(key(rr,cc));
+        if(v!==undefined){if(v!==s[i])return -1;kes++;continue}
+        const k1=d==='y'?key(rr-1,cc):key(rr,cc-1),k2=d==='y'?key(rr+1,cc):key(rr,cc+1);
+        if(yer.has(k1)||yer.has(k2))return -1}
+      return kes};
+    const bas=p[deneme%p.length];koy(bas,0,0,'y');const kullan=new Set([bas[0]]);
+    for(const w of karistir(p)){
+      if(kel.length>=9)break;if(kullan.has(w[0]))continue;let en=null;
+      for(const k of kel){const nd=k.d==='y'?'d':'y';
+        for(let i=0;i<k.w[0].length;i++)for(let j=0;j<w[0].length;j++){
+          if(k.w[0][i]!==w[0][j])continue;
+          const r=k.d==='y'?k.r-j:k.r+i,c=k.d==='y'?k.c+i:k.c-j;const s=uyar(w[0],r,c,nd);
+          if(s>0&&(!en||s>en.s))en={r,c,d:nd,s}}}
+      if(en){koy(w,en.r,en.c,en.d);kullan.add(w[0])}}
+    if(kel.length>=6){
+      let r0=1e9,c0=1e9,r1=-1e9,c1=-1e9;yer.forEach((v,k)=>{const[r,c]=k.split(',').map(Number);r0=Math.min(r0,r);c0=Math.min(c0,c);r1=Math.max(r1,r);c1=Math.max(c1,c)});
+      if(c1-c0<14&&r1-r0<14)return{kel:kel.map(k=>({...k,r:k.r-r0,c:k.c-c0})),R:r1-r0+1,C:c1-c0+1}}
+  }return null}
+function bulmacaYeni(){
+  B=bulmacaKur();const iz=$('b-izgara');$('b-sonuc').textContent='';
+  if(!B){iz.textContent='Bulmaca kurulamadı, Yeni bulmaca düğmesine bas.';return}
+  const hucre={};let no=0;
+  B.kel.sort((a,b)=>a.r-b.r||a.c-b.c);
+  B.kel.forEach(k=>{const bk=k.r+','+k.c;if(!hucre[bk]||!hucre[bk].no){hucre[bk]=hucre[bk]||{};hucre[bk].no=++no}k.no=hucre[bk].no;
+    for(let i=0;i<k.w[0].length;i++){const r=k.d==='d'?k.r+i:k.r,c=k.d==='y'?k.c+i:k.c;const kk=r+','+c;hucre[kk]=hucre[kk]||{};hucre[kk].h=k.w[0][i]}});
+  B.hucre=hucre;let t='<table role="grid" aria-label="Çapraz bulmaca">';
+  for(let r=0;r<B.R;r++){t+='<tr>';for(let c=0;c<B.C;c++){const h=hucre[r+','+c];
+    t+=h?'<td class="d" data-k="'+r+','+c+'">'+(h.no?'<sup>'+h.no+'</sup>':'')+'<input maxlength="1" inputmode="none" autocomplete="off" aria-label="Satır '+(r+1)+', sütun '+(c+1)+'"></td>':'<td></td>'}t+='</tr>'}
+  iz.innerHTML=t+'</table>';
+  const li=k=>'<li data-i="'+B.kel.indexOf(k)+'">'+k.no+'. '+esc(k.w[2])+' <small>('+k.w[0].length+')</small></li>';
+  $('b-yatay').innerHTML=B.kel.filter(k=>k.d==='y').map(li).join('');
+  $('b-dikey').innerHTML=B.kel.filter(k=>k.d==='d').map(li).join('');
+  secili=null;
+}
+function hucreler(k){const a=[];for(let i=0;i<k.w[0].length;i++){a.push((k.d==='d'?k.r+i:k.r)+','+(k.d==='y'?k.c+i:k.c))}return a}
+function isaretle(){
+  document.querySelectorAll('#b-izgara td.yol').forEach(td=>td.classList.remove('yol'));
+  document.querySelectorAll('.ipuclari li').forEach(l=>l.classList.remove('secili'));
+  if(!secili)return;const k=B.kel.find(k=>k.d===yon&&hucreler(k).includes(secili))||B.kel.find(k=>hucreler(k).includes(secili));
+  if(!k)return;yon=k.d;hucreler(k).forEach(x=>{const td=document.querySelector('#b-izgara td[data-k="'+x+'"]');if(td)td.classList.add('yol')});
+  const l=document.querySelector('.ipuclari li[data-i="'+B.kel.indexOf(k)+'"]');if(l)l.classList.add('secili');
+}
+function odak(k){secili=k;const i=document.querySelector('#b-izgara td[data-k="'+k+'"] input');if(i)i.focus({preventScroll:false});isaretle()}
+$('b-izgara').addEventListener('click',e=>{const td=e.target.closest('td.d');if(!td)return;const k=td.dataset.k;
+  if(secili===k){const cift=B.kel.filter(x=>hucreler(x).includes(k)).length>1;if(cift)yon=yon==='y'?'d':'y'}secili=k;isaretle()});
+$('b-izgara').addEventListener('focusin',e=>{const td=e.target.closest('td.d');if(td&&secili!==td.dataset.k){secili=td.dataset.k;isaretle()}});
+function harfYaz(h){
+  if(!secili)return;const inp=document.querySelector('#b-izgara td[data-k="'+secili+'"] input');if(!inp)return;
+  inp.value=h;inp.parentNode.classList.remove('dogru','yanlis');
+  const[r,c]=secili.split(',').map(Number);const n=yon==='y'?r+','+(c+1):(r+1)+','+c;if(B.hucre[n])odak(n);
+}
+function geri(){if(!secili)return;const inp=document.querySelector('#b-izgara td[data-k="'+secili+'"] input');
+  if(inp&&inp.value){inp.value='';return}const[r,c]=secili.split(',').map(Number);const n=yon==='y'?r+','+(c-1):(r-1)+','+c;if(B.hucre[n]){odak(n);const i2=document.querySelector('#b-izgara td[data-k="'+n+'"] input');if(i2)i2.value=''}}
+$('b-izgara').addEventListener('keydown',e=>{
+  if(!e.target.matches('input'))return;const h=e.key.toLowerCase();
+  if(/^[а-яё]$/.test(h)){e.preventDefault();harfYaz(h)}
+  else if(e.key==='Backspace'){e.preventDefault();geri()}
+  else if(e.key.startsWith('Arrow')){e.preventDefault();const[r,c]=secili.split(',').map(Number);
+    const d={ArrowRight:[0,1],ArrowLeft:[0,-1],ArrowDown:[1,0],ArrowUp:[-1,0]}[e.key];yon=d[0]?'d':'y';const n=(r+d[0])+','+(c+d[1]);if(B.hucre[n])odak(n);else isaretle()}
+  else if(e.key.length===1){e.preventDefault();$('b-sonuc').textContent='Rusça harf yaz ya da aşağıdaki klavyeyi kullan.'}
+});
+klavye($('b-klavye'),h=>{if(h==='⌫')geri();else harfYaz(h)},'<div><button type="button" class="genis" data-h="⌫" aria-label="Sil">Sil</button></div>');
+document.querySelector('.ipuclari').addEventListener('click',e=>{const l=e.target.closest('li');if(!l)return;const k=B.kel[Number(l.dataset.i)];yon=k.d;odak(hucreler(k)[0])});
+$('b-kontrol').addEventListener('click',()=>{let bos=0,yan=0;
+  Object.keys(B.hucre).forEach(k=>{const td=document.querySelector('#b-izgara td[data-k="'+k+'"]');const v=td.querySelector('input').value;
+    td.classList.remove('dogru','yanlis');if(!v){bos++;return}if(esit(v,B.hucre[k].h))td.classList.add('dogru');else{td.classList.add('yanlis');yan++}});
+  B.kel.forEach((k,i)=>{const tam=hucreler(k).every(x=>{const v=document.querySelector('#b-izgara td[data-k="'+x+'"] input').value;return v&&esit(v,B.hucre[x].h)});
+    const l=document.querySelector('.ipuclari li[data-i="'+i+'"]');if(l)l.classList.toggle('tamam',tam)});
+  if(!bos&&!yan){$('b-sonuc').innerHTML='Tebrikler, bulmaca tamam! Kelimeler: '+B.kel.map(k=>'<a lang="ru" href="'+sayfa(k.w[0])+'">'+esc(k.w[1])+'</a>').join(', ');
+    kayit.bulmaca=(kayit.bulmaca||0)+1;kaydet()}
+  else $('b-sonuc').textContent=(yan?yan+' harf yanlış (kırmızı). ':'')+(bos?bos+' kare boş.':'')});
+$('b-goster').addEventListener('click',()=>{Object.keys(B.hucre).forEach(k=>{const td=document.querySelector('#b-izgara td[data-k="'+k+'"]');td.querySelector('input').value=B.hucre[k].h;td.classList.remove('dogru','yanlis')});
+  $('b-sonuc').innerHTML='Cevaplar: '+B.kel.map(k=>k.no+(k.d==='y'?'→':'↓')+' <a lang="ru" href="'+sayfa(k.w[0])+'">'+esc(k.w[1])+'</a>').join(', ')});
+$('b-yeni').addEventListener('click',bulmacaYeni);
+
+/* ===== Tür eşini bul ===== */
+let T=null;
+function turYeni(){
+  const n=V.c.length;if(n<4)return;const dilim=Math.ceil(n/3);
+  const alt=V.c.slice(seviye*dilim,(seviye+1)*dilim);const p=alt[rnd(alt.length)];
+  const sovSor=Math.random()<.5;const soru=sovSor?p[0]:p[1],cevap=sovSor?p[1]:p[0];
+  const yanlis=karistir(V.c.filter(x=>x!==p).map(x=>sovSor?x[1]:x[0]).filter(x=>x!==cevap&&x!==soru)).slice(0,3);
+  T={p,cevap,bitti:false};
+  $('tr-bilgi').textContent='Anlamı: '+p[2]+'. Verilen fiil '+(sovSor?'bitmiş tür (СВ); bitmemiş tür (НСВ) eşini bul.':'bitmemiş tür (НСВ); bitmiş tür (СВ) eşini bul.');
+  $('tr-soru').textContent=soru;$('tr-sonuc').textContent='';
+  $('tr-secenek').innerHTML=karistir([cevap,...yanlis]).map(x=>'<button type="button">'+esc(x)+'</button>').join('');
+}
+$('tr-secenek').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||T.bitti)return;T.bitti=true;
+  const ok=b.textContent===T.cevap;[...$('tr-secenek').children].forEach(x=>{x.disabled=true;if(x.textContent===T.cevap)x.classList.add('ok')});if(!ok)b.classList.add('no');
+  kayit.tur=kayit.tur||{k:0,o:0};kayit.tur.o++;if(ok)kayit.tur.k++;kaydet();
+  $('tr-sonuc').innerHTML=(ok?'Doğru. ':'Doğrusu: ')+'<a lang="ru" href="'+sayfa(T.p[0].replace(/́/g,''))+'">'+esc(T.p[0])+'</a> (СВ) · <a lang="ru" href="'+sayfa(T.p[1].replace(/́/g,''))+'">'+esc(T.p[1])+'</a> (НСВ)';
+  $('tr-skor').textContent='Bu cihazda: '+kayit.tur.o+' soruda '+kayit.tur.k+' doğru.'});
+$('tr-yeni').addEventListener('click',turYeni);
+
+/* ===== Eşleştir ===== */
+let E=null;
+function esleYeni(){
+  const p=karistir(havuz(3,12)).filter((x,i,a)=>a.findIndex(y=>y[2]===x[2])===i).slice(0,6);E={p,sec:null,kalan:p.length,hata:0};
+  $('e-ru').innerHTML=karistir(p).map(x=>'<button type="button" data-w="'+esc(x[0])+'">'+esc(x[1])+'</button>').join('');
+  $('e-tr').innerHTML=karistir(p).map(x=>'<button type="button" data-w="'+esc(x[0])+'">'+esc(x[2])+'</button>').join('');
+  $('e-sonuc').textContent='';
+}
+document.querySelector('.esle').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.classList.contains('bitti'))return;
+  if(!E.sec||E.sec.parentNode===b.parentNode){if(E.sec)E.sec.classList.remove('secili');E.sec=b;b.classList.add('secili');return}
+  const a=E.sec;E.sec=null;a.classList.remove('secili');
+  if(a.dataset.w===b.dataset.w){a.classList.add('bitti');b.classList.add('bitti');a.disabled=b.disabled=true;E.kalan--;
+    if(!E.kalan)$('e-sonuc').innerHTML=(E.hata?E.hata+' hatayla bitirdin. ':'Hatasız bitirdin! ')+'Kelimeler: '+E.p.map(x=>'<a lang="ru" href="'+sayfa(x[0])+'">'+esc(x[1])+'</a>').join(', ')}
+  else{E.hata++;[a,b].forEach(x=>{x.classList.add('salla');setTimeout(()=>x.classList.remove('salla'),350)})}});
+$('e-yeni').addEventListener('click',esleYeni);
+
+/* fiziksel klavye: adam asmaca açıkken */
+document.addEventListener('keydown',e=>{if(aktif!=='t-asmaca'||e.target.matches('input,textarea'))return;const h=e.key.toLowerCase();if(/^[а-яё]$/.test(h))asmacaTahmin(h)});
+
+asmacaYeni();asmacaSkor();bulmacaYeni();turYeni();esleYeni();
+}
+</script>
+<script src="/dodo-ek.js" defer></script>
+</body>
+</html>

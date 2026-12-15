@@ -1,0 +1,1 @@
+ARAP("r-0512",[["емкость","емкость","hacim, kapasite; kap","",24],["емкий","емкий","geniş, çok alan; (söz) kısa ve özlü, anlam yüklü","",10],["емкостный","емкостный","(teknik) kapasitif; hazneli","",10]]);

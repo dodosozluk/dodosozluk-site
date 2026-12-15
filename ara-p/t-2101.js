@@ -1,0 +1,1 @@
+ARAP("t-2101",[["шпиговать","шпиговать","1. (etin içine) yağ, sarımsak vb. yerleştirerek hazırlamak; 2. (eskimiş, mecaz) (birinin kafasını bir şeyle) tıka basa d","",10],["оказать","оказать","(isimle birlikte) göstermek, yapmak: yardım etmek, etkilemek, direnmek vb.","оказывать",70]]);

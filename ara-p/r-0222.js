@@ -1,0 +1,1 @@
+ARAP("r-0222",[["вцепляться","вцепляться","(sıkıca) yapışmak, tutunmak, (dişleriyle, tırnaklarıyla) saldırmak","",10],["вцепиться","вцепиться","(sıkıca) yapışmak, tutunmak, (dişleriyle, tırnaklarıyla) saldırmak","вцепляться",10]]);

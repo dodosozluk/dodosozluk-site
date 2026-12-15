@@ -1,0 +1,1 @@
+ARAP("r-0510",[["ектения","ектения","(Ortodoks ayini) ektenya, sıralı dua yakarışları","",10],["екать","екать","(konuşma dili) kısa ve hafif bir ses çıkarmak; (kalp, yürek) hop etmek","",10],["екатерининский","екатерининский","Katerina dönemi …","",20],["екнуть","екнуть","(konuşma dili) kısa ve hafif bir ses çıkarmak; (kalp, yürek) hop etmek","екать",10]]);

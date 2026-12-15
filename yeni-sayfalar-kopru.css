@@ -1,0 +1,7 @@
+/* Yeni araç sayfalarını (bag-kontrolu, rota, cikmis-harita) sitenin görünümüne bağlar.
+   Bu sayfalarda kendi <style> bloğundan SONRA şu sırayla bağlanır: stil.css, dodo-ek.css, dodo-tema.css, bu dosya.
+   stil.css --bg, --ink, --line, --blue değişkenlerini sitenin renkleriyle değiştirir; burada kalan adlar eşlenir. */
+:root{--soft:var(--muted);--red:var(--accent);--mist:var(--blue-soft);--green:var(--sage);--rope:var(--line)}
+body{font-family:var(--ui)}
+[lang=ru],.ru{font-family:var(--ru)}
+h1,h2{font-family:var(--baslik);font-weight:700}

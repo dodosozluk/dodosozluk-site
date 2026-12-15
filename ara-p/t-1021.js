@@ -1,0 +1,1 @@
+ARAP("t-1021",[["квас","квас","kvas (ekmek mayalı içecek)","",10],["квасной","квасной","kvas...","",10],["тюря","тюря","(halk) kvasa ya da suya doğranmış ekmek (fakir köylü yemeği)","",10],["квасок","квасок","(sevecen) kvas","",10]]);

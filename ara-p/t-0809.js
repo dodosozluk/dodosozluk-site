@@ -1,0 +1,1 @@
+ARAP("t-0809",[["ижорский","ижорский","İjora'ya ait (St. Petersburg yöresi)","",10],["ижица","ижица","(tarihî) ijitsa, eski Rus alfabesinin son harfi (ѵ)","",10],["ижорцы","ижорцы","İjorlar (Fin halkı, İnger)","",10]]);

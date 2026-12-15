@@ -1,0 +1,1 @@
+ARAP("r-3011",[["юла","юла","topaç; (mecaz) yerinde durmayan","",10],["юлианский","юлианский","Jülyen","",20],["юлить","юлить","(konuşma dili) 1. fıldır fıldır dönmek, yerinde duramamak; 2. kaçamak konuşmak, lafı dolandırmak; 3. yaltaklanmak","",10]]);

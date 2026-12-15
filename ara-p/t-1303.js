@@ -1,0 +1,1 @@
+ARAP("t-1303",[["млечный","млечный","süt (eski); Samanyolu'nda","",28],["городовой","городовой","(tarihsel) Çarlık Rusyası'nda polis memuru","",10],["инородческий","инородческий","(tarih) Çarlık Rusyası'nda Rus olmayan halklara ait","",10]]);

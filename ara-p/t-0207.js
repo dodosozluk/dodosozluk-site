@@ -1,0 +1,1 @@
+ARAP("t-0207",[["регистрация","регистрация","kayıt, tescil; check-in","",33],["обследование","обследование","muayene, inceleme, check-up","",20],["диспансеризация","диспансеризация","periyodik sağlık taraması, check-up","",10],["шопениана","шопениана","Chopin müziğine dayanan eser (özellikle Fokin'in balesi)","",10]]);

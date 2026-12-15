@@ -1,0 +1,1 @@
+ARAP("r-1922",[["уценка","уценка","indirim, fiyat düşürme (kusurlu ya da eski mal)","",10],["уцепиться","уцепиться","(sıkıca) tutunmak, yapışmak","",10],["уцелеть","уцелеть","sağ kalmak, (zarar görmeden) kurtulmak, sağlam kalmak","",14]]);

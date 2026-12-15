@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deneme sınavları</title>
+<meta name="claude:search" content="Rusça YDS için 80 soruluk, 180 dakika süreli deneme sınavları. Sorular Dodo Sözlük için özgün olarak yazılmıştır; düzen gerçek sınavla aynıdır: boşluk doldurma, cümle tamamlama, çeviri, okuma, diyalog, anlamca yakın cümle, paragraf tamamlama ve anlam bütünlüğü. Sayaç, soru paneli, sonra bakmak için işaretleme, bitince puan, bağlara göre sonuç ve açıklamalı cevap incelemesi.">
+<meta name="description" content="Rusça YDS'ye benzer 80 soruluk deneme sınavı çöz: 180 dakika sayaç, bitince puanın, bağ bağ sonucun ve her sorunun açıklaması.">
+<link rel="canonical" href="https://dodosozluk.com/deneme-sinavi.html">
+<meta property="og:title" content="Deneme sınavları · Dodo Sözlük">
+<meta property="og:description" content="Rusça YDS düzeninde 80 soru, 180 dakika. Bitince puanını ve hangi bağda zorlandığını gör.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:url" content="https://dodosozluk.com/deneme-sinavi.html">
+<meta name="twitter:card" content="summary">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1428);--ink:light-dark(#111a33,#eef2fb);--soft:light-dark(#4a5470,#aab4cc);--blue:light-dark(#0b3fa6,#6f9bff);--red:light-dark(#d8121c,#ff5a60);--green:light-dark(#0b7a43,#4fd18b);--mist:light-dark(#eef3ff,#141f3b);--line:light-dark(#d5ddef,#2a3a63);--rope:light-dark(#c9d3ea,#33446f);
+--c-kel:light-dark(#7a8bb8,#8fa0cc);--c-ark:light-dark(#0b3fa6,#6f9bff);--c-saa:light-dark(#d8121c,#ff5a60);--c-zin:light-dark(#0b7a43,#4fd18b);--c-ayn:light-dark(#9a5a00,#e0a24a);--c-oku:light-dark(#5b2a86,#b48ae0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--bg);padding:8px;z-index:9}
+header.top{border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding-block:12px}
+.logo{font-weight:800;font-size:22px;text-decoration:none;color:var(--red)}.logo b{color:var(--blue)}
+nav{display:flex;flex-wrap:wrap;gap:4px 16px}nav a{text-decoration:none;font-weight:600;color:var(--ink)}nav a[aria-current]{color:var(--red)}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:26px 0 10px;color:var(--blue)}
+h2{font-size:24px;line-height:1.2;margin:28px 0 8px}
+p{max-width:70ch}
+.hint{font-size:14px;color:var(--soft)}
+.note{border-left:4px solid var(--red);background:var(--mist);padding:10px 14px;border-radius:6px;font-size:15px;max-width:75ch}
+.btn{border:2px solid var(--blue);background:var(--blue);color:light-dark(#fff,#0c1428);border-radius:10px;padding:9px 16px;font-weight:800}
+.btn.ghost{background:transparent;color:var(--blue)}
+.btn.red{border-color:var(--red);background:var(--red)}
+.btn:disabled{opacity:.45;cursor:default}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:16px 0}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card b{font-size:20px}
+.card .st{font-size:14px;color:var(--soft)}
+.facts{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px;margin:8px 0}
+.facts span b{color:var(--blue)}
+/* sınav */
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding-block:8px}
+.timer{font-weight:800;font-size:22px;font-variant-numeric:tabular-nums;color:var(--blue)}
+.timer.low{color:var(--red)}
+.bar .sp{flex:1}
+.exam{display:grid;grid-template-columns:1fr 250px;gap:22px;padding-block:16px 30px}
+@media (max-width:820px){.exam{grid-template-columns:1fr}}
+.instr{background:var(--mist);border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:15px}
+.instr .tr{display:block;color:var(--soft);font-size:14px}
+.passage{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:14px;max-height:46vh;overflow:auto;line-height:1.65}
+.passage mark{background:light-dark(#ffe9a8,#5a4a10);color:inherit;border-radius:3px;padding:0 2px}
+.qnum{font-weight:800;color:var(--blue);margin-right:6px}
+.qtext{font-size:18px;margin:4px 0 12px}
+.qtext .ln{display:block}
+.opts{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;border:0}
+.opt{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);border-radius:10px;padding:9px 12px;text-align:left;background:transparent;width:100%}
+.opt .L{font-weight:800;min-width:1.4em}
+.opt[aria-pressed=true]{border-color:var(--blue);background:var(--mist)}
+.nav2{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+.flag[aria-pressed=true]{border-color:var(--red);color:var(--red);background:transparent}
+.panel h3{margin:0 0 8px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
+.grid button{border:1px solid var(--line);background:transparent;border-radius:6px;padding:4px 0;font-size:13px;position:relative}
+.grid button.a{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0c1428)}
+.grid button.f::after{content:"";position:absolute;top:2px;right:2px;width:6px;height:6px;border-radius:50%;background:var(--red)}
+.grid button.cur{outline:2px solid var(--ink);outline-offset:1px}
+.leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--soft);margin-top:8px}
+.confirm{border:2px solid var(--red);border-radius:12px;padding:14px;margin-top:16px}
+/* sonuç */
+.score{display:flex;flex-wrap:wrap;gap:14px;margin:12px 0}
+.score div{border:1px solid var(--line);border-radius:12px;padding:12px 18px;min-width:130px}
+.score b{display:block;font-size:30px;color:var(--blue);line-height:1.1}
+.score span{font-size:14px;color:var(--soft)}
+.bars{display:flex;flex-direction:column;gap:8px;max-width:720px}
+.brow{display:grid;grid-template-columns:110px 1fr 70px;gap:10px;align-items:center}
+.t{height:14px;border-radius:7px;background:var(--mist);overflow:hidden}.t i{display:block;height:100%}
+table{border-collapse:collapse;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.scroll{overflow-x:auto}
+.rev{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}
+.rev .ok{color:var(--green);font-weight:800}.rev .no{color:var(--red);font-weight:800}.rev .bos{color:var(--soft);font-weight:800}
+.rev .ex{background:var(--mist);border-radius:8px;padding:8px 12px;margin-top:8px;font-size:15px}
+.rev ol{margin:6px 0;padding-left:0;list-style:none}.rev li{padding:2px 0}
+.rev li.c{color:var(--green);font-weight:700}.rev li.u{color:var(--red)}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.filters button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:4px 12px;font-size:14px}
+.filters button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0c1428)}
+.guide ol{padding-left:22px;margin:8px 0;max-width:75ch}.guide li{margin:8px 0}
+.guide .st{display:inline-block;font-size:13px;font-weight:800;border-radius:999px;padding:1px 9px;margin-right:6px}
+.st.kopuk{background:var(--red);color:light-dark(#fff,#0c1428)}.st.gevsek{background:var(--blue);color:light-dark(#fff,#0c1428)}.st.saglam{background:var(--green);color:light-dark(#fff,#0c1428)}
+.gbox{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0;max-width:75ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:14px}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:16px 0;font-size:14px;color:var(--soft)}
+#vExam{scroll-margin-top:64px}
+.mob{display:none;text-decoration:none}
+@media (max-width:600px){
+ body{font-size:16px}
+ h1{margin-top:18px}
+ .bar .wrap{gap:6px 8px;padding-block:6px}
+ #barAd{display:none}
+ #pos{order:5;flex-basis:100%;font-size:13px}
+ .timer{font-size:20px}
+ .bar .btn{padding:6px 10px;font-size:14px}
+ .mob{display:inline-block}
+ .exam{padding-block:10px 24px;gap:16px}
+ .instr{font-size:14px;padding:8px 12px}
+ .passage{max-height:38vh;padding:10px 12px}
+ .qtext{font-size:17px}
+ .opt{padding:10px 12px;min-height:48px}
+ .nav2 .btn{flex:1 1 auto}
+ .grid button{padding:9px 0;font-size:14px}
+ .score div{min-width:0;flex:1 1 40%;padding:10px 12px}
+ .score b{font-size:26px}
+ .brow{grid-template-columns:72px minmax(0,1fr) 52px;gap:8px;font-size:14px}
+ td,th{padding:6px 8px;font-size:14px}
+ .cards{grid-template-columns:1fr}
+ .rev{padding:10px 12px}
+}
+[hidden]{display:none!important}
+</style>
+<link rel="stylesheet" href="/fontlar/fontlar.css">
+<link rel="stylesheet" href="stil.css">
+<link rel="stylesheet" href="dodo-ek.css">
+<link rel="stylesheet" href="/dodo-tema.css">
+<link rel="stylesheet" href="yeni-sayfalar-kopru.css">
+<meta property="og:image" content="https://dodosozluk.com/og-gorsel.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dodo Sözlük: Sözlükten fazlası">
+<meta name="twitter:image" content="https://dodosozluk.com/og-gorsel.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#F6F1E5">
+</head>
+<body>
+<a class="atla" href="#ana">İçeriğe geç</a>
+<div class="wrap">
+<header class="top">
+<a class="brand" href="index.html"><img src="logo.png" alt="Dodo Sözlük" width="1121" height="211"></a>
+<nav aria-label="Ana menü"><a class="nav-yds" href="yds-hazirlik.html" aria-current="page">YDS hazırlık</a><a href="yds-calis.html">Kartlar</a><a href="kokler.html">Ön ekler</a><a href="kaliplar.html">Kalıplar</a><a href="oyunlar.html">Oyunlar</a></nav>
+<div class="search"><input id="q" type="search" placeholder="Rusça ya da Türkçe yazın: резать, kesmek…" aria-label="Sözlükte ara" autocomplete="off" data-kok=""><div id="sonuc" class="sonuc" hidden></div></div>
+</header>
+<nav class="alt-menu" aria-label="YDS hazırlık bölümleri"><span class="alt-bas">YDS hazırlık:</span><a href="yds-hazirlik.html">Hazırlık yolu</a><a href="bag-kontrolu.html">Bağ kontrolü</a><a href="rota.html">Çalışma rotam</a><a href="dersler.html">Dersler</a><a href="cikmis-harita.html">Soru haritası</a><a href="deneme-sinavi.html" aria-current="page">Deneme sınavları</a><a href="yds.html">YDS kelimeleri</a></nav>
+</div>
+
+<div class="bar" id="bar" hidden><div class="wrap">
+  <b id="barAd"></b>
+  <span class="timer" id="timer" role="timer" aria-label="Kalan süre"></span>
+  <span id="pos" class="hint"></span>
+  <span class="sp"></span>
+  <a class="btn ghost mob" href="#panel">Sorular</a>
+  <button class="btn ghost" type="button" id="toList">Bırak</button>
+  <button class="btn red" type="button" id="toFinish">Bitir</button>
+</div></div>
+
+<main id="ana">
+<section class="wrap" id="vList">
+  <h1>Deneme sınavları</h1>
+  <p>Gerçek Rusça YDS ile aynı düzende 80 soru ve 180 dakika. Sayaç sen başlattığında işlemeye başlar; sayfayı kapatsan da süre işlemeye devam eder, geri döndüğünde kaldığın yerden sürersin. Süre bitince sınav kendiliğinden kapanır.</p>
+  <div class="facts">
+    <span><b>80</b> soru</span><span><b>180</b> dakika</span><span>Her doğru <b>1,25</b> puan</span><span>Yanlışlar doğruyu götürmez</span>
+  </div>
+  <p class="note"><b>Bu sorular ÖSYM'nin sorusu değildir.</b> Hepsi Dodo Sözlük için özgün olarak yazılmıştır. Soru tipleri ve blokların sırası, inceleme fırsatı bulduğumuz yılların sınavlarındaki düzene göre kurulmuştur; bitince her sorunun açıklamasını görürsün.</p>
+  <div class="cards" id="cards"></div>
+  <h2>Bloklar</h2>
+  <div class="scroll"><table id="blokTab"></table></div>
+  <p class="hint">Bağların ne olduğunu <a href="cikmis-harita.html">çıkmış soru haritasında</a> anlatıyoruz. Bitirdiğin denemenin bağ sonuçlarını <a href="rota.html">çalışma rotanda</a> kullanabilirsin.</p>
+</section>
+
+<section class="wrap" id="vExam" hidden>
+  <div class="exam">
+    <div>
+      <div class="instr" id="instr"></div>
+      <div class="passage" id="passage" hidden></div>
+      <div class="qtext" id="qtext"></div>
+      <div class="opts" id="opts" role="group" aria-label="Seçenekler"></div>
+      <div class="nav2">
+        <button class="btn ghost" type="button" id="prev">Önceki</button>
+        <button class="btn" type="button" id="next">Sonraki</button>
+        <button class="btn ghost flag" type="button" id="flag" aria-pressed="false">Sonra bakacağım</button>
+        <button class="btn ghost" type="button" id="clear">Cevabı sil</button>
+      </div>
+      <div class="confirm" id="confirm" hidden>
+        <p id="confirmTxt"></p>
+        <button class="btn red" type="button" id="yesFinish">Evet, bitir</button>
+        <button class="btn ghost" type="button" id="noFinish">Sınava dön</button>
+      </div>
+    </div>
+    <aside class="panel" id="panel" aria-label="Soru paneli">
+      <h3>Sorular</h3>
+      <div class="grid" id="grid"></div>
+      <div class="leg"><span>Dolu: cevaplandı</span><span>Kırmızı nokta: sonra bakacağım</span></div>
+    </aside>
+  </div>
+</section>
+
+<section class="wrap" id="vRes" hidden>
+  <h1 id="resH"></h1>
+  <div class="score" id="score"></div>
+  <h2>Şimdi ne yapmalısın?</h2>
+  <div class="guide" id="guide"></div>
+  <h2>Bağlara göre sonuç</h2>
+  <div class="bars" id="bagRes"></div>
+  <h2>Bloklara göre süre ve doğru</h2>
+  <div class="scroll"><table id="blokRes"></table></div>
+  <p class="hint">Gerçek sınavda okuma bloğuna en az 60 dakika ayırabilmek için ilk 42 soruyu yaklaşık 70 dakikada bitirmeyi hedefle.</p>
+  <h2>Cevapları incele</h2>
+  <div class="filters" id="filters" role="group" aria-label="Süzgeç"></div>
+  <div id="review"></div>
+  <div class="nav2"><button class="btn ghost" type="button" id="backList">Denemelere dön</button></div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  Deneme soruları Dodo Sözlük için yazılmıştır, ÖSYM'nin sorusu değildir. Dodo Sözlük ÖSYM'nin resmî sitesi değildir. Cevapların ve süren yalnızca bu tarayıcıda tutulur.
+  · <a href="gizlilik.html">Gizlilik ve KVKK</a>
+</div></footer>
+
+<!-- Denemeler: yenisi eklenince buraya bir satır eklenir -->
+<script src="deneme/d01.js"></script>
+<script src="deneme/d02.js"></script>
+<script src="deneme/d03.js"></script>
+<script src="deneme/d04.js"></script>
+<script src="deneme/d05.js"></script>
+<script src="deneme/d06.js"></script>
+<script src="deneme/d07.js"></script>
+<script src="deneme/d08.js"></script>
+<script src="deneme/d09.js"></script>
+<script src="deneme/d10.js"></script>
+<script src="deneme/d11.js"></script>
+<script src="deneme/d12.js"></script>
+<script src="deneme/d13.js"></script>
+<script src="deneme/d14.js"></script>
+<script src="deneme/d15.js"></script>
+<script src="deneme/d16.js"></script>
+<script src="deneme/d17.js"></script>
+<script src="deneme/d18.js"></script>
+<script src="deneme/d19.js"></script>
+<script src="deneme/d20.js"></script>
+<script>
+{
+const DEN=window.DODO_DENEME||[];
+const BAG={kel:'Kelime',ark:'Arkadaş',saa:'Saat',zin:'Zincir',ayn:'Ayna',oku:'Okuma'};
+const BLOK=[
+ [1,6,'Sözcük','Выберите слово или выражение, которое по смыслу подходит к пропуску в предложении.','Cümledeki boşluğa anlamca uyan sözcüğü ya da ifadeyi seç.'],
+ [7,16,'Dil bilgisi','Выберите вариант, который грамматически и по смыслу подходит к пропуску.','Boşluğa dil bilgisi ve anlam bakımından uyan seçeneği bul.'],
+ [17,26,'Metinde boşluk','Прочитайте отрывок и выберите для каждого пронумерованного пропуска подходящий вариант.','Parçayı oku; numaralı her boşluğa uyan seçeneği bul.'],
+ [27,36,'Cümle tamamlama','Выберите вариант, который правильно и по смыслу завершает предложение.','Cümleyi anlamca ve dil bilgisi bakımından doğru tamamlayan seçeneği bul.'],
+ [37,39,'Çeviri: Rusça → Türkçe','Выберите турецкое предложение, наиболее точно передающее смысл русского.','Rusça cümlenin anlamını en iyi karşılayan Türkçe cümleyi bul.'],
+ [40,42,'Çeviri: Türkçe → Rusça','Выберите русское предложение, наиболее точно передающее смысл турецкого.','Türkçe cümlenin anlamını en iyi karşılayan Rusça cümleyi bul.'],
+ [43,62,'Okuma','Прочитайте отрывок и ответьте на вопросы к нему.','Parçayı oku ve sorularını cevapla.'],
+ [63,67,'Diyalog','Выберите реплику, которая по смыслу подходит к пропуску в диалоге.','Diyalogdaki boşluğa anlamca uyan repliği bul.'],
+ [68,71,'Anlamca yakın cümle','Выберите предложение, наиболее близкое по смыслу к данному.','Verilen cümleye anlamca en yakın cümleyi bul.'],
+ [72,75,'Paragraf tamamlama','Выберите предложение, которое по смыслу подходит к пропуску в абзаце.','Paragraftaki boşluğa anlamca uyan cümleyi bul.'],
+ [76,80,'Anlam bütünlüğü','Найдите предложение, которое нарушает смысловую целостность абзаца.','Paragrafın anlam bütünlüğünü bozan cümleyi bul.']
+];
+const blokOf=n=>BLOK.find(b=>n>=b[0]&&n<=b[1]);
+const KEY='dodo-deneme-v1';
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}};
+let ST=load();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const isRu=s=>/[Ѐ-ӿ]/.test(s);
+const lg=s=>isRu(s)?' lang="ru"':'';
+const L='ABCDE';
+const f1=x=>(Math.round(x*100)/100).toString().replace('.',',');
+const mmss=s=>{s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
+const dk=s=>Math.round(s/60)+' dk';
+let D=null,S=null,cur=1,tick=null,shownAt=0;
+
+function views(v){['vList','vExam','vRes'].forEach(x=>$(x).hidden=x!==v);$('bar').hidden=v!=='vExam';try{window.scrollTo(0,0)}catch(e){}}
+
+/* ---- liste ---- */
+function list(){
+  stop();
+  $('cards').innerHTML=DEN.length?DEN.map(d=>{const s=ST[d.id];let st='Henüz başlanmadı',btn='Başla';
+    if(s&&s.done){st=`Bitti · ${f1(score(d,s).p)} puan`;btn='Sonucu gör'}
+    else if(s){const kal=(s.end-Date.now())/1000;st=kal>0?`Devam ediyor · ${mmss(kal)} kaldı`:'Süre doldu';btn=kal>0?'Devam et':'Sonucu gör'}
+    return `<div class="card"><b>${esc(d.ad)}</b><span class="st">${st}</span><span class="st">80 soru · ${d.sure} dakika</span><div><button class="btn" type="button" data-go="${d.id}">${btn}</button>${s?` <button class="btn ghost" type="button" data-reset="${d.id}">Baştan çöz</button>`:''}</div></div>`}).join(''):'<p>Denemeler yüklenemedi.</p>';
+  $('blokTab').innerHTML='<tr><th>Sorular</th><th>Blok</th><th>Ne istenir?</th></tr>'+BLOK.map(b=>`<tr><td>${b[0]}–${b[1]}</td><td>${b[2]}</td><td>${b[4]}</td></tr>`).join('');
+  views('vList');
+}
+$('cards').addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]'),r=e.target.closest('[data-reset]');
+  if(g){open(g.dataset.go)}
+  if(r){const b=r;if(b.dataset.sure){delete ST[b.dataset.reset];save();list()}else{b.dataset.sure='1';b.textContent='Emin misin? Cevapların silinir';}}
+});
+function open(id){
+  D=DEN.find(d=>d.id===id);if(!D)return;
+  S=ST[id];
+  if(!S){S=ST[id]={start:Date.now(),end:Date.now()+D.sure*60000,ans:{},flag:{},time:{},cur:1,done:false};save()}
+  if(S.done||Date.now()>=S.end){finish(true);return}
+  cur=S.cur||1;$('barAd').textContent=D.ad;views('vExam');show();start();
+}
+
+/* ---- sınav ---- */
+function start(){stop();shownAt=Date.now();tick=setInterval(step,1000);step()}
+function stop(){if(tick){clearInterval(tick);tick=null}}
+function acc(){if(!S||S.done)return;const now=Date.now();S.time[cur]=(S.time[cur]||0)+(now-shownAt)/1000;shownAt=now}
+function step(){
+  const kal=(S.end-Date.now())/1000;
+  $('timer').textContent=mmss(kal);$('timer').classList.toggle('low',kal<600);
+  if(kal<=0){finish(true)}
+}
+function passageHtml(pid,n){
+  let t=esc(D.parcalar[pid]);
+  return t.replace(/\((\d+)\)----/g,(m,k)=>+k===n?`<mark>(${k}) ----</mark>`:`(${k}) ----`);
+}
+function show(){
+  const q=D.sorular[cur-1],b=blokOf(cur);
+  $('instr').innerHTML=`<b>${b[0]}–${b[1]}. sorular · ${b[2]}</b><br><span lang="ru">${b[3]}</span><span class="tr">${b[4]}</span>`;
+  if(q.p&&!q.q){$('passage').hidden=false;$('passage').innerHTML=`<span lang="ru">${passageHtml(q.p,cur)}</span>`}
+  else if(q.p){$('passage').hidden=false;$('passage').innerHTML=`<span lang="ru">${esc(D.parcalar[q.p])}</span>`}
+  else $('passage').hidden=true;
+  const qt=q.q?q.q.split('|').map(x=>`<span class="ln"${lg(x)}>${esc(x)}</span>`).join(''):`<span>Parçadaki (${cur}) numaralı boşluk</span>`;
+  $('qtext').innerHTML=`<span class="qnum">${cur}.</span>${qt}`;
+  $('opts').innerHTML=q.o.map((o,i)=>`<button type="button" class="opt" data-i="${i}" aria-pressed="${S.ans[cur]===i}"><span class="L">${L[i]})</span><span${lg(o)}>${esc(o)}</span></button>`).join('');
+  $('flag').setAttribute('aria-pressed',!!S.flag[cur]);
+  $('prev').disabled=cur===1;$('next').textContent=cur===80?'Bitirmeye geç':'Sonraki';
+  $('pos').textContent=`${cur} / 80 · ${Object.keys(S.ans).length} cevap`;
+  grid();S.cur=cur;save();$('confirm').hidden=true;
+}
+function grid(){
+  $('grid').innerHTML=D.sorular.map(q=>`<button type="button" data-n="${q.n}" class="${S.ans[q.n]!==undefined?'a':''} ${S.flag[q.n]?'f':''} ${q.n===cur?'cur':''}" aria-label="${q.n}. soru${S.ans[q.n]!==undefined?', cevaplandı':''}${S.flag[q.n]?', işaretli':''}">${q.n}</button>`).join('');
+}
+function go(n){acc();cur=Math.min(80,Math.max(1,n));show();try{$('vExam').scrollIntoView({block:'start'})}catch(e){}}
+$('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;S.ans[cur]=+b.dataset.i;save();show()});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.n)});
+$('prev').onclick=()=>go(cur-1);
+$('next').onclick=()=>cur===80?ask():go(cur+1);
+$('flag').onclick=()=>{S.flag[cur]=!S.flag[cur];if(!S.flag[cur])delete S.flag[cur];save();show()};
+$('clear').onclick=()=>{delete S.ans[cur];save();show()};
+$('toList').onclick=()=>{acc();save();list()};
+$('toFinish').onclick=ask;
+function ask(){
+  const bos=80-Object.keys(S.ans).length,fl=Object.keys(S.flag).length;
+  $('confirmTxt').textContent=`${bos} boş soru${fl?`, ${fl} işaretli soru`:''} var. Yanlışlar doğruyu götürmediği için boş bırakmamak işine yarar. Yine de bitirmek istiyor musun?`;
+  $('confirm').hidden=false;$('confirm').scrollIntoView({block:'nearest'});
+}
+$('noFinish').onclick=()=>{$('confirm').hidden=true};
+$('yesFinish').onclick=()=>finish(false);
+document.addEventListener('keydown',e=>{
+  if($('vExam').hidden||e.target.closest('input,textarea'))return;
+  const k=e.key.toUpperCase();
+  if('ABCDE'.includes(k)&&k.length===1){S.ans[cur]=L.indexOf(k);save();show()}
+  else if(e.key==='ArrowRight')go(cur+1);else if(e.key==='ArrowLeft')go(cur-1);
+});
+document.addEventListener('visibilitychange',()=>{if(!$('vExam').hidden){if(document.hidden){acc();save()}else shownAt=Date.now()}});
+
+/* ---- sonuç ---- */
+function score(d,s){let dg=0,yn=0,bs=0;d.sorular.forEach(q=>{const a=s.ans[q.n];if(a===undefined)bs++;else if(a===q.c)dg++;else yn++});return {dg,yn,bs,p:dg*1.25}}
+function finish(auto){
+  if(S&&!S.done){acc();S.done=true;S.bitis=Math.min(Date.now(),S.end);save()}
+  stop();result(auto);
+}
+let filt='hepsi';
+function result(auto){
+  const r=score(D,S);
+  $('resH').textContent=`${D.ad} · sonuç`;
+  const used=(S.bitis-S.start)/1000;
+  $('score').innerHTML=`<div><b>${f1(r.p)}</b><span>puan (100 üzerinden)</span></div><div><b>${r.dg}</b><span>doğru</span></div><div><b>${r.yn}</b><span>yanlış</span></div><div><b>${r.bs}</b><span>boş</span></div><div><b>${dk(used)}</b><span>kullanılan süre${auto?' · süre doldu':''}</span></div>`;
+  const bg={};D.sorular.forEach(q=>{bg[q.b]=bg[q.b]||{n:0,d:0};bg[q.b].n++;if(S.ans[q.n]===q.c)bg[q.b].d++});
+  $('bagRes').innerHTML=Object.keys(BAG).filter(k=>bg[k]).map(k=>`<div class="brow"><span>${BAG[k]}</span><div class="t"><i style="width:${bg[k].d/bg[k].n*100}%;background:var(--c-${k})"></i></div><span>${bg[k].d} / ${bg[k].n}</span></div>`).join('');
+  $('blokRes').innerHTML='<tr><th>Sorular</th><th>Blok</th><th>Doğru</th><th>Süre</th></tr>'+BLOK.map(b=>{let d=0,t=0;for(let n=b[0];n<=b[1];n++){if(S.ans[n]===D.sorular[n-1].c)d++;t+=S.time[n]||0}return `<tr><td>${b[0]}–${b[1]}</td><td>${b[2]}</td><td>${d} / ${b[1]-b[0]+1}</td><td>${dk(t)}</td></tr>`}).join('');
+  const F=[['hepsi','Hepsi'],['yanlis','Yanlışlar'],['bos','Boşlar'],['isaret','İşaretlediklerim']];
+  $('filters').innerHTML=F.map(([k,a])=>`<button type="button" data-f="${k}" aria-pressed="${k===filt}">${a}</button>`).join('');
+  guide(r,bg);review();views('vRes');
+  try{const R=JSON.parse(localStorage.getItem('dodo-deneme-sonuc')||'{}');R[D.id]={puan:r.p,tarih:new Date().toISOString().slice(0,10),bag:bg};localStorage.setItem('dodo-deneme-sonuc',JSON.stringify(R))}catch(e){}
+}
+const OGUT={
+ kel:['Kelimeleri tek başına değil, birlikte kullanıldıkları sözcüklerle çalış (принимать меры, обращать внимание на). Önekli fiillerde önce önekin anlamına bak.',[['Kartlar','yds-calis.html'],['Ön ekler','kokler.html']]],
+ ark:['Her fiili ve edatı istediği halle birlikte ezberle: доверять кому?, состоять из чего?, благодаря чему? Zamirlerde ни- ve не- farkını tekrar et.',[['Kalıplar','kaliplar.html']]],
+ saa:['Fiil biçimine odaklan: özne ile fiilin uyumu, -ся eki, edilgen yapı, mastar, sıfat-fiil ve zarf-fiil. Virgülle ayrılan öbekte sıfat-fiil mi zarf-fiil mi gerektiğine bak.',[['Dersler','dersler.html']]],
+ zin:['İki cümle arasındaki ilişkiyi önce Türkçe adlandır (sebep, karşıtlık, sonuç, koşul, amaç), sonra bağlacı seç. Paragraf sorularında zamirlerin neyi gösterdiğini izle.',[['Bağ kontrolü','bag-kontrolu.html']]],
+ ayn:['Çeviri ve anlamca yakın cümle sorularında seçenekleri zaman, olumsuzluk, koşul ve işi kimin yaptığı bakımından karşılaştır; yanlış seçenekler çoğu zaman bunlardan birini bozar.',[['Bağ kontrolü','bag-kontrolu.html']]],
+ oku:['Önce soruyu oku, sonra cevabı metinde gösterebileceğin bir cümleye dayandır. Haftada en az üç parçayı süre tutarak oku; bir parçaya 12 dakikadan fazla ayırma.',[['Çıkmış soru haritası','cikmis-harita.html']]]
+};
+const durum=x=>x<.5?'kopuk':x<.8?'gevsek':'saglam';
+const DUR={kopuk:'Kopuk',gevsek:'Gevşek',saglam:'Sağlam'};
+function guide(r,bg){
+  const st={};Object.keys(bg).forEach(k=>st[k]=durum(bg[k].d/bg[k].n));
+  const sira=Object.keys(bg).filter(k=>st[k]!=='saglam').sort((a,b)=>bg[a].d/bg[a].n-bg[b].d/bg[b].n);
+  const adim=[];
+  sira.slice(0,3).forEach(k=>{const o=OGUT[k];adim.push(`<span class="st ${st[k]}">${DUR[st[k]]}</span><b>${BAG[k]}</b> (${bg[k].d} / ${bg[k].n}): ${o[0]} ${o[1].map(([a,h])=>`<a href="${h}">${a}</a>`).join(' · ')}`)});
+  let t42=0,tRest=0;for(let n=1;n<=80;n++){if(n<=42)t42+=S.time[n]||0;else tRest+=S.time[n]||0}
+  const used=(S.bitis-S.start)/1000;
+  if(t42>80*60)adim.push(`<b>Süre:</b> İlk 42 soruda ${dk(t42)} harcadın. Okuma ve sonraki bloklar için en az 100 dakika kalmalı; ilk 42 soruyu 70 dakika civarında bitirmeyi hedefle.`);
+  else if(used>=D.sure*60-5&&r.bs>5)adim.push(`<b>Süre:</b> Süre doldu ve ${r.bs} soru boş kaldı. Bir sonraki denemede her blok için ayırdığın süreyi aşağıdaki tablodan izle.`);
+  if(r.bs>0)adim.push(`<b>Boş sorular:</b> ${r.bs} soruyu boş bıraktın. Yanlış cevaplar doğruyu götürmediği için gerçek sınavda son dakikalarda boşların hepsini işaretle.`);
+  const fl=Object.keys(S.flag).map(Number);const flY=fl.filter(n=>S.ans[n]!==D.sorular[n-1].c).length;
+  if(fl.length)adim.push(`<b>Tereddütler:</b> "Sonra bakacağım" diye işaretlediğin ${fl.length} sorudan ${flY} tanesi yanlış ya da boş. Bu soruların açıklamalarını aşağıdan "İşaretlediklerim" süzgeciyle oku.`);
+  if(!sira.length&&!adim.length)adim.push('Bütün bağların sağlam görünüyor. Sınav temposunu korumak için haftada bir tam deneme çözmeye devam et.');
+  // hedef
+  let hedef='';try{const u=JSON.parse(localStorage.getItem('dodo-rota-ayar')||'null');if(u&&u.goal){const g=u.goal,eks=Math.ceil((g-r.p)/1.25);
+    if(eks>0){const yan=Object.keys(bg).map(k=>[k,bg[k].n-bg[k].d]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,3);
+      hedef=`<div class="gbox"><b>Hedefin ${g} puan.</b> Bu denemede ${f1(r.p)} aldın; hedefe ulaşmak için yaklaşık <b>${eks} doğru</b> daha gerekiyor. En çok soru kaybettiğin yerler: ${yan.map(([k,v])=>`${BAG[k]} (${v} soru)`).join(', ')}. Bu doğruları en hızlı buradan kazanabilirsin.</div>`}
+    else hedef=`<div class="gbox"><b>Hedefin ${g} puan ve bu denemede ${f1(r.p)} aldın.</b> Hedefin üstündesin; şimdi bu düzeyi korumak için düzenli deneme çöz.</div>`}
+    else hedef=`<div class="gbox">Hedef puanını <a href="rota.html">çalışma rotanda</a> seçersen, burada hedefe kaç doğru kaldığını da gösteririz.</div>`}catch(e){}
+  // konular
+  const kon={};D.sorular.filter(q=>q.n<=26).forEach(q=>{kon[q.k]=kon[q.k]||{n:0,y:0,b:q.b};kon[q.k].n++;if(S.ans[q.n]!==q.c)kon[q.k].y++});
+  const zay=Object.entries(kon).filter(([k,v])=>v.y>0).sort((a,b)=>b[1].y/b[1].n-a[1].y/a[1].n||b[1].y-a[1].y).slice(0,6);
+  const konH=zay.length?`<div class="gbox"><b>İlk 26 soruda zorlandığın konular</b><div class="chips" style="margin-top:6px">${zay.map(([k,v])=>`<span>${k}: ${v.y} / ${v.n} kayıp</span>`).join('')}</div></div>`:'';
+  const sonraki=DEN.find(d=>d.id!==D.id&&!(ST[d.id]&&ST[d.id].done));
+  $('guide').innerHTML=hedef+`<ol>${adim.map(a=>`<li>${a}</li>`).join('')}</ol>`+konH+
+   `<div class="gbox"><b>Bağlarının durumu bu denemeye göre:</b> ${Object.keys(BAG).filter(k=>st[k]).map(k=>`<span class="st ${st[k]}">${BAG[k]}: ${DUR[st[k]]}</span>`).join(' ')}<p style="margin:8px 0 0"><button class="btn" type="button" id="toRota">Bu sonucu çalışma rotama aktar</button> <span class="hint" id="rotaMsg"></span></p></div>`+
+   (sonraki?`<p>Sıradaki adım: konuları birkaç gün çalıştıktan sonra yeni bir deneme çöz ve bağlarının değişip değişmediğine bak. <button class="btn ghost" type="button" data-go="${sonraki.id}" id="nextDen">${esc(sonraki.ad)}: başla</button></p>`:'');
+  $('toRota').onclick=()=>{try{const k=JSON.parse(localStorage.getItem('dodo-rota-v1')||'{}');const n=new Date();k.bag=Object.assign(k.bag||{},st);k.tarih=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');k.kaynak='deneme';k.deneme=D.ad;if(k.dugum==null)k.dugum=0;localStorage.setItem('dodo-rota-v1',JSON.stringify(k));
+    $('rotaMsg').innerHTML='Aktarıldı. <a href="rota.html">Çalışma rotanı aç</a>';}catch(e){$('rotaMsg').textContent='Bu tarayıcıda kayıt yapılamadı.'}};
+  const nb=$('nextDen');if(nb)nb.onclick=()=>open(nb.dataset.go);
+}
+function review(){
+  let pShown={};
+  $('review').innerHTML=D.sorular.filter(q=>{const a=S.ans[q.n];return filt==='hepsi'||(filt==='yanlis'&&a!==undefined&&a!==q.c)||(filt==='bos'&&a===undefined)||(filt==='isaret'&&S.flag[q.n])}).map(q=>{
+    const a=S.ans[q.n];const st=a===undefined?'<span class="bos">Boş</span>':a===q.c?'<span class="ok">Doğru</span>':'<span class="no">Yanlış</span>';
+    let ph='';if(q.p&&!pShown[q.p]){pShown[q.p]=1;ph=`<details><summary>Parçayı göster</summary><p lang="ru">${esc(D.parcalar[q.p])}</p></details>`}
+    const qt=q.q?q.q.split('|').map(x=>`<span class="ln"${lg(x)}>${esc(x)}</span>`).join(''):`Parçadaki (${q.n}) numaralı boşluk`;
+    return `<div class="rev"><b>${q.n}.</b> ${st} · <span class="hint">${BAG[q.b]} · ${esc(q.k)}</span>${ph}<div class="qtext" style="font-size:16px">${qt}</div><ol>${q.o.map((o,i)=>`<li class="${i===q.c?'c':''} ${i===a&&a!==q.c?'u':''}"${lg(o)}>${L[i]}) ${esc(o)}${i===q.c?' ✓':''}${i===a&&a!==q.c?' (senin cevabın)':''}</li>`).join('')}</ol><div class="ex">${esc(q.e)}</div></div>`}).join('')||'<p class="hint">Bu süzgece uyan soru yok.</p>';
+}
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.f;[...$('filters').children].forEach(x=>x.setAttribute('aria-pressed',x===b));review()});
+$('backList').onclick=list;
+list();
+}
+</script>
+<script src="site.js" defer></script>
+<script src="/dodo-ek.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+ARAP("t-1818",[["тсс","тсс","şşş!, sus!","",10],["шиканье","шиканье","pışpışlama, 'şşt' diye susturma ya da yuhalama","",10],["шикать","шикать","(konuşma dili) 1. 'şşş' diye susturmak; 2. (beğenmeyip) yuhalamak, ıslıklamak","",10],["ошикать","ошикать","(konuşma dili) 1. 'şşş' diye susturmak; 2. (beğenmeyip) yuhalamak, ıslıklamak","шикать",10]]);

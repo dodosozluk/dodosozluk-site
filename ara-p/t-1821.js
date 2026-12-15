@@ -1,0 +1,1 @@
+ARAP("t-1821",[["святочный","святочный","Svyatki bayram günlerine ait (Noel ile Vaftiz yortusu arası)","",10],["сванский","сванский","Svan ... (Gürcistan'daki Svaneti bölgesi ve halkı)","",10],["сваны","сваны","Svanlar (Gürcistan'da bir halk)","",10],["свайка","свайка","(eski oyun) svayka, çivi atma oyunu","",10]]);

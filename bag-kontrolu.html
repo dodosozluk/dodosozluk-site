@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bağ kontrolü</title>
+<meta name="claude:search" content="Rusça YDS için Dört Bağ yöntemine dayanan 30 soruluk bağ kontrolü. Öğrenci her soruda cevabını ve ne kadar emin olduğunu seçer, açıklamayı hemen görür; sonunda kelime, hal yönetimi, fiil biçimleri, bağlaçlar, çeviri ve okuma bağlarının sağlam, gevşek ya da kopuk olduğunu ve emin olup yanlış yaptığı soruları görür. Düğümlü ip görünümlü, durak durak ilerleyen bir öz değerlendirme sayfası.">
+<meta name="description" content="Rusça YDS'de hangi bağın sağlam, hangisinin kopuk olduğunu 30 soruda gör. Her soruda ne kadar emin olduğunu da işaretle; yanlış öğrendiğin kuralları ayrıca gösterelim.">
+<link rel="canonical" href="https://dodosozluk.com/bag-kontrolu.html">
+<meta property="og:title" content="Bağ kontrolü · Dodo Sözlük">
+<meta property="og:description" content="30 soruda Rusça YDS bağlarından hangisinin sağlam, hangisinin kopuk olduğunu gör.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:url" content="https://dodosozluk.com/bag-kontrolu.html">
+<meta name="twitter:card" content="summary">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1428);--ink:light-dark(#111a33,#eef2fb);--soft:light-dark(#4a5470,#aab4cc);--blue:light-dark(#0b3fa6,#6f9bff);--red:light-dark(#d8121c,#ff5a60);--green:light-dark(#0b7a43,#4fd18b);--mist:light-dark(#eef3ff,#141f3b);--line:light-dark(#d5ddef,#2a3a63);--rope:light-dark(#c9d3ea,#33446f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--bg);padding:8px;z-index:9}
+header.top{border-bottom:1px solid var(--line)}
+header.top .wrap{max-width:1100px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding-block:12px}
+.logo{font-weight:800;font-size:22px;text-decoration:none;color:var(--red)}.logo b{color:var(--blue)}
+nav{display:flex;flex-wrap:wrap;gap:4px 16px}nav a{text-decoration:none;font-weight:600;color:var(--ink)}nav a[aria-current]{color:var(--red)}
+.intro{padding-block:28px 8px}
+.intro h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 10px;color:var(--blue)}
+.intro p{margin:0 0 8px;max-width:64ch}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--soft);margin-top:10px}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+/* ip ve düğümler */
+.rope{position:relative;display:flex;gap:4px;align-items:center;padding:14px 0;flex-wrap:wrap}
+.rope::before{content:"";position:absolute;left:0;right:0;top:50%;height:4px;background:var(--rope);border-radius:2px;z-index:0}
+.k{position:relative;z-index:1;width:18px;height:18px;border-radius:50%;background:var(--bg);border:3px solid var(--rope);flex:none}
+.k.now{border-color:var(--ink)}
+.k.s{background:var(--green);border-color:var(--green)}
+.k.g{background:var(--bg);border-color:var(--blue)}
+.k.c{background:var(--bg);border-color:var(--red);border-style:dashed}
+.k.y{background:var(--red);border-color:var(--red)}
+.gap{width:10px;flex:none}
+main .wrap{padding-bottom:20px}
+.stop{font-size:14px;font-weight:800;color:var(--red);margin:6px 0 2px}
+.stopnote{color:var(--soft);margin:0 0 14px;font-size:15px}
+.card{border:1px solid var(--line);border-radius:16px;padding:20px}
+.stem{font-size:19px;margin:0 0 16px}.stem .ru{display:block;margin-top:6px}
+.text{font-size:17px;background:var(--mist);padding:12px 14px;border-radius:12px;margin:0 0 14px}
+.opts{display:grid;gap:10px}
+.opts label{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;min-height:48px}
+.opts label:has(input:checked){border-color:var(--blue);background:var(--mist)}
+.opts input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--blue)}
+.opts.locked label{cursor:default}
+.opts label.right{border-color:var(--green);border-width:2px}
+.opts label.wrong{border-color:var(--red);border-width:2px}
+.conf{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.conf b{margin-inline-end:4px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{border-radius:0;background:var(--bg);color:var(--ink);font-weight:600;min-height:44px}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.fb{margin-top:16px;border-radius:12px;padding:12px 14px;background:var(--mist);border-left:5px solid var(--green)}
+.fb.bad{border-left-color:var(--red)}
+.fb b{display:block}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:16px}
+button{font:inherit;font-weight:800;min-height:48px;padding:10px 22px;border:0;border-radius:12px;background:var(--red);color:#fff;cursor:pointer}
+button.ghost{background:var(--mist);color:var(--ink)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+h2{font-size:28px;line-height:1.15;margin:26px 0 8px}
+.rows{display:grid;gap:12px;margin:14px 0}
+.row{border:1px solid var(--line);border-radius:14px;padding:12px 16px;display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) auto;gap:6px 14px;align-items:center}
+.row .rope{padding:6px 0}
+.st{font-weight:800;padding:2px 10px;border-radius:999px;font-size:14px;white-space:nowrap}
+.st.saglam{background:var(--green);color:#fff}.st.gevsek{background:var(--blue);color:#fff}.st.kopuk{background:var(--red);color:#fff}
+.row p{grid-column:1/-1;margin:0;color:var(--soft);font-size:15px}
+.alarm{border:2px solid var(--red);border-radius:14px;padding:14px 16px;margin:18px 0}
+.alarm h3{margin:0 0 6px;color:var(--red)}
+.alarm div{border-top:1px solid var(--line);padding:8px 0}
+.cta{background:var(--blue);color:#fff;border-radius:14px;padding:16px 18px;margin:18px 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.cta a{display:inline-block;background:#fff;color:#0b3fa6;text-decoration:none;font-weight:800;padding:12px 20px;border-radius:12px}
+details{border:1px solid var(--line);border-radius:14px;padding:10px 16px;margin-top:14px}
+summary{cursor:pointer;font-weight:800;min-height:32px}
+.rev div{border-top:1px solid var(--line);padding:8px 0}
+.hint{font-size:14px;color:var(--soft)}
+footer{border-top:1px solid var(--line);margin-top:40px}
+footer .wrap{max-width:1100px;padding-block:20px;font-size:14px;color:var(--soft)}
+@media(max-width:640px){.row{grid-template-columns:minmax(0,1fr) auto}.row .rope{grid-column:1/-1;grid-row:2}}
+</style>
+<link rel="stylesheet" href="/fontlar/fontlar.css">
+<link rel="stylesheet" href="stil.css">
+<link rel="stylesheet" href="dodo-ek.css">
+<link rel="stylesheet" href="/dodo-tema.css">
+<link rel="stylesheet" href="yeni-sayfalar-kopru.css">
+<meta property="og:image" content="https://dodosozluk.com/og-gorsel.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dodo Sözlük: Sözlükten fazlası">
+<meta name="twitter:image" content="https://dodosozluk.com/og-gorsel.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#F6F1E5">
+</head>
+<body>
+<a class="atla" href="#ana">İçeriğe geç</a>
+<div class="wrap">
+<header class="top">
+<a class="brand" href="index.html"><img src="logo.png" alt="Dodo Sözlük" width="1121" height="211"></a>
+<nav aria-label="Ana menü"><a class="nav-yds" href="yds-hazirlik.html" aria-current="page">YDS hazırlık</a><a href="yds-calis.html">Kartlar</a><a href="kokler.html">Ön ekler</a><a href="kaliplar.html">Kalıplar</a><a href="oyunlar.html">Oyunlar</a></nav>
+<div class="search"><input id="q" type="search" placeholder="Rusça ya da Türkçe yazın: резать, kesmek…" aria-label="Sözlükte ara" autocomplete="off" data-kok=""><div id="sonuc" class="sonuc" hidden></div></div>
+</header>
+<nav class="alt-menu" aria-label="YDS hazırlık bölümleri"><span class="alt-bas">YDS hazırlık:</span><a href="yds-hazirlik.html">Hazırlık yolu</a><a href="bag-kontrolu.html" aria-current="page">Bağ kontrolü</a><a href="rota.html">Çalışma rotam</a><a href="dersler.html">Dersler</a><a href="cikmis-harita.html">Soru haritası</a><a href="deneme-sinavi.html">Deneme sınavları</a><a href="yds.html">YDS kelimeleri</a></nav>
+</div>
+
+<main id="ana"><div class="wrap">
+  <section class="intro" id="intro">
+    <h1>Bağ kontrolü</h1>
+    <p>Bağlar, YDS sorularının neyi ölçtüğünü akılda tutmak için <b>bizim oluşturduğumuz</b> altı başlıklı bir hatırlatma düzenidir; ÖSYM'nin bir sınıflandırması değildir. <b>Kelime</b> sözcüğü ve birlikte kullanıldığı eşleri, <b>Arkadaş</b> fiilin ve edatın istediği hali, <b>Saat</b> fiilin doğru biçimini, <b>Zincir</b> cümleleri bağlayan bağlaçları, <b>Ayna</b> iki dil arasındaki çeviriyi, <b>Okuma</b> da kısa bir metni anlamayı kapsar. 30 soruda her bağı tek tek yokluyoruz.</p>
+    <p>Her soruda cevabını seç, sonra ne kadar emin olduğunu söyle. Açıklamayı hemen göreceksin. Emin olup yanlış yaptığın sorular en önemli bulgudur: orada yanlış bağlanmış bir kural vardır.</p>
+    <div class="legend">
+      <span><i class="k s"></i>Sağlam: doğru ve emin</span>
+      <span><i class="k g"></i>Gevşek: doğru ama tahmin</span>
+      <span><i class="k c"></i>Kopuk: yanlış ve tahmin</span>
+      <span><i class="k y"></i>Yanlış düğüm: yanlış ama emin</span>
+    </div>
+  </section>
+  <div class="rope" id="rope" aria-hidden="true"></div>
+  <section id="test">
+    <p class="stop" id="stop"></p>
+    <p class="stopnote" id="stopnote"></p>
+    <div class="card" id="card" aria-live="polite"></div>
+  </section>
+  <section id="res" hidden></section>
+</div></main>
+
+<footer><div class="wrap">
+  Sorular Dodo Sözlük için yazılmıştır, ÖSYM'nin sorusu değildir. Dodo Sözlük ÖSYM'nin resmî sitesi değildir. Cevapların yalnızca bu tarayıcıda tutulur.
+  · <a href="gizlilik.html">Gizlilik ve KVKK</a>
+</div></footer>
+
+<script>
+{
+const TXT='Слово «библиотека» пришло в русский язык из греческого и означает «хранилище книг». Однако современная библиотека давно перестала быть только хранилищем. Сегодня в ней проводят лекции, выставки и встречи с писателями, а читатели пользуются электронными каталогами и базами данных. Некоторые специалисты опасаются, что с развитием интернета библиотеки потеряют своё значение. Другие, напротив, считают, что именно сейчас, когда информации становится слишком много, людям особенно нужна помощь библиотекаря, который умеет отличать надёжные источники от ненадёжных.';
+// Her sorunun ilk seçeneği doğru cevaptır; seçenekler ekranda karıştırılır.
+const Q=[
+ {b:'kel',q:'Правительство ___ новые меры по поддержке малого бизнеса.',o:['приняло','взяло','получило','дало'],e:'"Önlem almak" Rusçada принимать / принять меры olur; взять bu söz öbeğinde kullanılmaz.'},
+ {b:'kel',q:'Эта проблема требует ___ внимания специалистов.',o:['пристального','крепкого','тяжёлого','густого'],e:'Пристальное внимание kalıplaşmış bir öbektir: "yakın ilgi, dikkatli inceleme".'},
+ {b:'kel',q:'Исследование ___ на изучение влияния климата на сельское хозяйство.',o:['направлено','поставлено','положено','отправлено'],e:'Направлено на + Akuzatif: "…e yönelik". Отправлено fiziksel gönderme içindir.'},
+ {b:'kel',q:'В статье автор ___ внимание на роль семьи в воспитании детей.',o:['обращает','кладёт','бросает','ставит'],e:'Обращать / обратить внимание на + Akuzatif: "dikkat çekmek, dikkati yöneltmek".'},
+ {b:'kel',q:'Цены на жильё за последний год значительно ___.',o:['выросли','увеличили','развились','взошли'],e:'Fiyatlar için вырасти kullanılır. Увеличить geçişlidir, nesne ister (увеличили цены); взойти güneş ya da tohum için kullanılır.'},
+ {b:'ark',q:'Студенты должны готовиться ___ экзамену заранее.',o:['к','на','за','о'],e:'Готовиться к + Datif: "…e hazırlanmak".'},
+ {b:'ark',q:'Многие люди не доверяют ___.',o:['рекламе','рекламу','рекламы','рекламой'],e:'Доверять + Datif: kime ya da neye güvenildiği yönelme haliyle verilir.'},
+ {b:'ark',q:'Он всю жизнь занимался ___.',o:['наукой','науку','науке','науки'],e:'Заниматься + Enstrümental: "bir işle uğraşmak".'},
+ {b:'ark',q:'Эксперты указывают ___ необходимость реформ.',o:['на','в','о','к'],e:'Указывать на + Akuzatif: "…e işaret etmek".'},
+ {b:'ark',q:'Результат зависит ___ многих факторов.',o:['от','из','с','у'],e:'Зависеть от + Genitif: "…e bağlı olmak".'},
+ {b:'ark',q:'Мы благодарим вас ___ помощь.',o:['за','на','для','о'],e:'Благодарить кого (Akuzatif) за что (Akuzatif): teşekkürün sebebi за ile verilir.'},
+ {b:'saa',q:'В прошлом году в нашем городе ___ новый стадион.',o:['открылся','открылась','открылось','открылись'],e:'Özne стадион eril ve tekil; geçmiş zamanda fiil özneyle cins ve sayıca uyuşur: открылся. Özne cümle sonunda gelse de uyum değişmez.'},
+ {b:'saa',q:'Этот закон ___ парламентом в прошлом году.',o:['был принят','принял','принимал','приняли'],e:'Парламентом (enstrümental) işi yapanı gösterir; cümle edilgendir. Geçmişte tamamlanmış edilgen eylem için был + kısa sıfat-fiil: был принят.'},
+ {b:'saa',q:'Не ___ окно, пожалуйста: в комнате душно.',o:['закрывайте','закройте','закрыли','закрыв'],e:'Olumsuz rica ve yasaklarda ("yapmayın") emir kipi bitmemiş türle (НСВ) kurulur. Sınavda tür seçimi az sorulur ama bu kalıp sık karşına çıkar.'},
+ {b:'saa',q:'Врачи советуют ___ больше воды зимой.',o:['пить','пьют','пил','пьющий'],e:'Советовать, хотеть, начинать, стараться gibi fiillerden sonra ikinci fiil mastar biçiminde gelir: советуют пить.'},
+ {b:'saa',q:'Студентам, ___ экзамен досрочно, выдали сертификаты.',o:['сдавшим','сдавшие','сдавших','сдавшими'],e:'Sıfat-fiil, nitelediği isimle aynı halde olur. Студентам yönelme halinde (Datif), bu yüzden сдавшим. Sınavda bu tür hal uyumu her yıl sorulur.'},
+ {b:'saa',q:'___ домой, он сразу позвонил матери.',o:['Вернувшись','Вернувшийся','Вернулся','Вернуться'],e:'Aynı öznenin önce yaptığı ikinci eylem zarf-fiille verilir: "eve döndükten sonra" = вернувшись (bitmiş türden zarf-fiil). Вернувшийся sıfat-fiildir, bir isme bağlanmak ister.'},
+ {b:'zin',q:'Он не пришёл на встречу, ___ был болен.',o:['потому что','хотя','чтобы','если'],e:'İkinci cümle sebebi veriyor: потому что "çünkü".'},
+ {b:'zin',q:'___ погода была плохой, экскурсия состоялась.',o:['Несмотря на то что','Так как','Поэтому','Чтобы'],e:'Beklenene ters bir sonuç var: несмотря на то что "…e rağmen".'},
+ {b:'zin',q:'Я пришёл, ___ поговорить с вами.',o:['чтобы','что','потому что','хотя'],e:'Amaç bildiren yan cümle: чтобы + mastar "…mek için".'},
+ {b:'zin',q:'Чем больше человек читает, ___',o:['тем богаче его словарный запас.','поэтому он читает много.','хотя книги стоят дорого.','если у него есть время.'],e:'Чем …, тем … karşılaştırmalı bir çift bağlaçtır: "ne kadar …, o kadar …". İkinci yarı тем ile başlamalıdır.'},
+ {b:'zin',q:'Hangi cümle paragrafın bütünlüğünü bozar?<span class="ru">(I) Сон играет важную роль в жизни человека. (II) Во время сна организм восстанавливает силы. (III) Многие студенты предпочитают заниматься в библиотеке. (IV) Недостаток сна ухудшает память и внимание.</span>',o:['III','I','II','IV'],e:'Paragrafın konusu uyku; (III) kütüphanede çalışmaktan söz ederek konunun dışına çıkıyor.'},
+ {b:'ayn',q:'"Bu kitabı okuduktan sonra yazarın diğer eserleriyle de ilgilenmeye başladım." cümlesinin Rusça karşılığı hangisidir?',o:['Прочитав эту книгу, я начал интересоваться и другими произведениями автора.','Читая эту книгу, я начал интересоваться другими произведениями автора.','Прочитав эту книгу, я перестал интересоваться другими произведениями автора.','Я прочитал эту книгу, потому что интересовался другими произведениями автора.'],e:'"-dıktan sonra" bitmiş türdeki zarf-fiille (прочитав) verilir; читая "okurken" demektir. "Başladım" начал, "de" и karşılanmalı.'},
+ {b:'ayn',q:'«Несмотря на усилия правительства, уровень безработицы остаётся высоким.» cümlesinin Türkçe karşılığı hangisidir?',o:['Hükümetin çabalarına rağmen işsizlik oranı yüksek kalmaya devam ediyor.','Hükümetin çabaları sayesinde işsizlik oranı düştü.','Hükümet çaba göstermediği için işsizlik oranı yüksek.','İşsizlik oranı yüksek olduğu için hükümet çaba gösteriyor.'],e:'Несмотря на "…e rağmen"; остаётся высоким "yüksek kalıyor". Sebep ya da sonuç kuran seçenekler anlamı değiştirir.'},
+ {b:'ayn',q:'«Он вряд ли успеет к началу собрания.» cümlesine anlamca en yakın cümle hangisidir?',o:['Скорее всего, он не успеет к началу собрания.','Он обязательно успеет к началу собрания.','Он уже успел к началу собрания.','Он не хочет успевать к началу собрания.'],e:'Вряд ли "pek sanmam, büyük ihtimalle … değil" demektir; скорее всего, … не ile aynı anlamı verir.'},
+ {b:'ayn',q:'"Toplantı ertelenmeseydi projeyi zamanında bitirirdik." cümlesinin Rusça karşılığı hangisidir?',o:['Если бы собрание не перенесли, мы закончили бы проект вовремя.','Если собрание не перенесут, мы закончим проект вовремя.','Хотя собрание перенесли, мы закончили проект вовремя.','Собрание перенесли, потому что мы не закончили проект вовремя.'],e:'Gerçekleşmemiş koşul: если бы + geçmiş zaman, ana cümlede de бы + geçmiş zaman.'},
+ {b:'oku',t:1,q:'По тексту, слово «библиотека»…',o:['имеет греческое происхождение.','появилось в русском языке недавно.','означает «место для лекций».','пришло в русский язык из латыни.'],e:'Metnin ilk cümlesi: слово пришло … из греческого.'},
+ {b:'oku',t:1,q:'Что, по тексту, характерно для современной библиотеки?',o:['Она не только хранит книги, но и проводит мероприятия.','Она только хранит книги.','Она отказалась от электронных каталогов.','Она закрывается из-за интернета.'],e:'Metin, kütüphanenin artık yalnız depo olmadığını, ders, sergi ve yazar buluşmaları düzenlediğini söylüyor.'},
+ {b:'oku',t:1,q:'Почему, по мнению второй группы специалистов, библиотекарь сегодня особенно нужен?',o:['Он умеет отличать надёжные источники от ненадёжных.','Он продаёт книги читателям.','Интернет работает медленно.','Люди перестали читать книги.'],e:'Son cümle: bilgi çok arttığı için güvenilir kaynağı ayırt edebilen kütüphaneciye ihtiyaç var.'},
+ {b:'oku',t:1,q:'Слово «напротив» в тексте показывает, что далее…',o:['приводится противоположное мнение.','приводится пример.','делается общий вывод.','автор соглашается с первой группой.'],e:'Напротив "aksine" demektir; ilk görüşün karşıtı olan görüşü başlatır.'}
+];
+const B={
+  kel:{ad:'Kelime',not:'Sözcüğü tanımak yetmez; hangi sözcükle birlikte kullanıldığını da bilmek gerekir.',ogut:'Kelimeleri tek başına değil, eşleriyle birlikte öğren: принимать меры, обращать внимание на…'},
+  ark:{ad:'Arkadaş',not:'Her fiil ve edat yanına belli bir hali alır. Bu durak o arkadaşlığı yoklar.',ogut:'Fiili hep sorusuyla ezberle: доверять кому?, заниматься чем?, зависеть от чего?'},
+  saa:{ad:'Saat',not:'Fiil doğru biçimde mi? Zaman, kişi, -ся eki, edilgenlik, mastar, sıfat-fiil ve zarf-fiil; tür seçimi de buna dahil.',ogut:'Önce öznenin cinsini, sayısını ve halini bul; fiil ve sıfat-fiil onunla uyuşmalı. Virgülle ayrılmış öbekte sıfat-fiil mi zarf-fiil mi gerektiğine bak.'},
+  zin:{ad:'Zincir',not:'Cümleleri birbirine bağlayan halkalar: bağlaçlar ve paragrafın akışı.',ogut:'İki cümle arasındaki ilişkiyi önce Türkçe adlandır (sebep, karşıtlık, amaç), sonra bağlacı seç.'},
+  ayn:{ad:'Ayna',not:'Bir dildeki anlamı öbür dilde eksiksiz yansıtabiliyor musun?',ogut:'Çeviride önce zamanı, olumsuzluğu ve koşulu kontrol et; seçeneklerin çoğu bunlardan birini bozar.'},
+  oku:{ad:'Okuma',not:'Kısa bir metni okuyup ayrıntıyı ve yazarın tutumunu yakalamak.',ogut:'Soruyu metinden önce oku; cevabı metinde gösterebileceğin cümleye dayandır.'}
+};
+const ORDER=['kel','ark','saa','zin','ayn','oku'];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const opts=Q.map(q=>shuffle(q.o));
+const res=Q.map(()=>null); // {pick, sure, ok, state}
+let cur=0,pick=null,sure=null;
+const $=id=>document.getElementById(id);
+const stateOf=(ok,sr)=>ok?(sr?'s':'g'):(sr?'y':'c');
+
+function rope(el,list,nowIdx){
+  let h='',prev=null;
+  list.forEach((i,n)=>{const b=Q[i].b;if(prev&&b!==prev)h+='<span class="gap"></span>';prev=b;
+    const r=res[i];h+=`<i class="k${r?' '+r.state:''}${i===nowIdx?' now':''}"></i>`});
+  el.innerHTML=h;
+}
+function show(){
+  const q=Q[cur];pick=null;sure=null;
+  const first=cur===0||Q[cur-1].b!==q.b;
+  const no=ORDER.indexOf(q.b)+1;
+  $('stop').textContent=`Durak ${no} / 6 · ${B[q.b].ad}`;
+  $('stopnote').textContent=first?B[q.b].not:'';
+  const text=q.t?`<p class="text">${TXT}</p>`:'';
+  $('card').innerHTML=`${text}<p class="stem">${q.q}</p>
+<div class="opts" id="opts" role="radiogroup" aria-label="Seçenekler">${opts[cur].map((o,i)=>`<label><input type="radio" name="o" value="${i}"><span>${o}</span></label>`).join('')}</div>
+<div class="conf"><b>Ne kadar eminsin?</b><span class="seg" role="group" aria-label="Eminlik"><button type="button" id="c1" aria-pressed="false">Eminim</button><button type="button" id="c0" aria-pressed="false">Tahmin ediyorum</button></span></div>
+<div id="fb"></div>
+<div class="actions"><span class="hint" id="why" style="margin-inline-end:auto;align-self:center">Bir cevap ve eminlik seç.</span><button type="button" id="check" disabled>Kontrol et</button></div>`;
+  for(const r of $('opts').querySelectorAll('input'))r.addEventListener('change',()=>{pick=opts[cur][+r.value];ready()});
+  $('c1').onclick=()=>{sure=true;$('c1').setAttribute('aria-pressed','true');$('c0').setAttribute('aria-pressed','false');ready()};
+  $('c0').onclick=()=>{sure=false;$('c0').setAttribute('aria-pressed','true');$('c1').setAttribute('aria-pressed','false');ready()};
+  $('check').onclick=check;
+  rope($('rope'),Q.map((_,i)=>i),cur);
+}
+function ready(){const ok=pick!==null&&sure!==null;$('check').disabled=!ok;$('why').textContent=ok?'':(pick===null?'Bir cevap seç.':'Ne kadar emin olduğunu seç.')}
+function check(){
+  const q=Q[cur],ok=pick===q.o[0],st=stateOf(ok,sure);
+  res[cur]={pick,sure,ok,state:st};
+  for(const l of $('opts').querySelectorAll('label')){const t=l.textContent;l.querySelector('input').disabled=true;if(t===q.o[0])l.classList.add('right');else if(t===pick)l.classList.add('wrong')}
+  $('opts').classList.add('locked');$('c1').disabled=$('c0').disabled=true;
+  const lab={s:'Sağlam düğüm',g:'Doğru, ama bu bağ gevşek: tahminle bildin',c:'Bu bağ kopuk',y:'Yanlış düğüm: emindin ama kural yanlış bağlanmış'}[st];
+  $('fb').innerHTML=`<div class="fb${ok?'':' bad'}"><b>${lab}</b>${ok?'':'Doğru cevap: '+q.o[0]+'<br>'}${q.e}</div>`;
+  $('why').textContent='';
+  const last=cur===Q.length-1;
+  $('check').textContent=last?'Sonuçlarımı göster':'Sonraki soru';
+  $('check').onclick=()=>{if(last)finish();else{cur++;show();$('test').scrollIntoView({block:'start'})}};
+  $('check').focus();
+  rope($('rope'),Q.map((_,i)=>i),-1);
+}
+const LBL={saglam:'Sağlam',gevsek:'Gevşek',kopuk:'Kopuk'};
+function finish(){
+  const bag={};let dugum=0;
+  for(const k of ORDER){
+    const idx=Q.map((q,i)=>q.b===k?i:-1).filter(i=>i>=0);
+    const c={s:0,g:0,c:0,y:0};idx.forEach(i=>c[res[i].state]++);
+    const sc=(c.s+.5*c.g)/idx.length;
+    let st=sc<.45?'kopuk':sc<.8?'gevsek':'saglam';
+    if(st==='saglam'&&c.y>0)st='gevsek';
+    bag[k]={st,idx,c};dugum+=c.y;
+  }
+  try{const n=new Date();localStorage.setItem('dodo-rota-v1',JSON.stringify({kaynak:'kontrol',bag:Object.fromEntries(ORDER.map(k=>[k,bag[k].st])),dugum,tarih:n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')}))}catch(e){}
+  const rank={kopuk:0,gevsek:1,saglam:2};
+  const first=ORDER.slice().sort((a,b)=>rank[bag[a].st]-rank[bag[b].st]||bag[b].c.y-bag[a].c.y)[0];
+  const strong=ORDER.filter(k=>bag[k].st==='saglam').length;
+  const ys=Q.map((q,i)=>res[i].state==='y'?i:-1).filter(i=>i>=0);
+  $('intro').hidden=true;$('test').hidden=true;$('rope').hidden=true;$('res').hidden=false;
+  $('res').innerHTML=`<section class="intro"><h1>6 bağdan ${strong} tanesi sağlam</h1>
+<p>${bag[first].st==='saglam'?'Bütün bağların sağlam. Rotanda ağırlık sınav temposunda olacak.':'İşe <strong>'+B[first].ad+'</strong> bağından başla: en çok orada kopukluk var.'}</p></section>
+<div class="rows">${ORDER.map(k=>`<div class="row"><strong>${B[k].ad}</strong><div class="rope" id="r-${k}"></div><span class="st ${bag[k].st}">${LBL[bag[k].st]}</span><p>${B[k].ogut}</p></div>`).join('')}</div>
+${ys.length?`<div class="alarm"><h3>Önce bu ${ys.length} düğümü çöz</h3><p class="hint">Bu sorularda emindin ama cevap yanlıştı. Bilinmeyen bir kuraldan daha tehlikelidir, çünkü sınavda da aynı güvenle yanlışı işaretlersin.</p>${ys.map(i=>`<div><b>${B[Q[i].b].ad}:</b> ${Q[i].q.replace(/<[^>]+>/g,' ')}<br>Senin cevabın: ${res[i].pick} · Doğrusu: ${Q[i].o[0]}<br><span class="hint">${Q[i].e}</span></div>`).join('')}</div>`:''}
+<div class="cta"><span>Bağlarının durumu rotana aktarıldı. Sınav tarihini ve haftalık saatini seçmen yeter.</span><a href="rota.html">Rotamı çiz</a></div>
+<details><summary>Bütün sorular ve açıklamalar</summary><div class="rev">${Q.map((q,i)=>`<div><b>${i+1}. ${B[q.b].ad} · ${({s:'sağlam',g:'gevşek',c:'kopuk',y:'yanlış düğüm'})[res[i].state]}</b>${res[i].ok?'':'Doğru cevap: '+q.o[0]+'<br>'}<span class="hint">${q.e}</span></div>`).join('')}</div></details>
+<p class="hint" style="margin-top:14px">Bu kontrol resmî bir seviye ya da YDS puanı vermez; nereden başlayacağını gösterir.</p>
+<p><button type="button" class="ghost" id="again">Yeniden çöz</button></p>`;
+  ORDER.forEach(k=>rope($('r-'+k),bag[k].idx,-1));
+  $('again').onclick=()=>location.reload();
+  window.scrollTo(0,0);
+}
+show();
+}
+</script>
+<script src="site.js" defer></script>
+<script src="/dodo-ek.js" defer></script>
+</body>
+</html>

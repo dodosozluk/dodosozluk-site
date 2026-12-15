@@ -1,0 +1,1 @@
+ARAP("r-0431",[["дядя","дядя","amca, dayı; (çocuk dilinde) amca (yabancı erkek)","",20],["дятел","дятел","ağaçkakan","",10],["дядька","дядька","(konuşma) amca, adam","",10],["дягиль","дягиль","melekotu (bitki)","",10]]);
