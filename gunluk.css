@@ -1,0 +1,49 @@
+/* Dodo Sözlük: Günün görevi ve seri sayacı (yds-ekler v1, 15 Ara 2026). dodo-tema.css'ten SONRA bağlanır. */
+.gk-ust{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.gk-seri{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:86px;padding:8px 10px;border-radius:12px;background:var(--mustard-soft,#F5EBD3);color:var(--ink)}
+.gk-seri b{font-family:var(--baslik,inherit);font-size:34px;line-height:1}
+.gk-seri span{font-size:12px;color:var(--muted)}
+.gk-ust p{margin:0}
+.gk-ust .gk-alt{color:var(--muted);font-size:14px}
+.gk-hafta{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.gk-hafta i{display:flex;flex-direction:column;align-items:center;gap:2px;font-style:normal;font-size:11px;color:var(--muted)}
+.gk-hafta i::before{content:"";width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg)}
+.gk-hafta i.tamam::before{background:var(--sage,#8FA88C);border-color:var(--sage,#8FA88C)}
+.gk-hafta i.izin::before{background:var(--mustard-soft,#F5EBD3);border-color:var(--mustard,#D6AE5A);border-style:dashed}
+.gk-hafta i.bugun{color:var(--ink);font-weight:600}
+.gk-bolum{display:flex;flex-direction:column;gap:10px}
+.gk-bolum h2{font-size:19px;margin:6px 0 0}
+.gk-ilerleme{font-size:13px;color:var(--muted);font-weight:400;margin-left:6px}
+.gk-kartlar{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.gk-kart{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;min-height:64px}
+.gk-kart:hover{border-color:var(--blue)}
+.gk-kart:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.gk-kart .ru{font-family:var(--ru);font-size:19px}
+.gk-kart .ipucu{font-size:12px;color:var(--muted)}
+.gk-kart .arka{display:none;font-size:14px}
+.gk-kart .arka em{display:block;font-style:normal;font-family:var(--ru);margin-top:4px}
+.gk-kart .arka small{display:block;color:var(--muted)}
+.gk-kart.acik{border-color:var(--sage,#8FA88C);cursor:default}
+.gk-kart.acik .arka{display:block}.gk-kart.acik .ipucu{display:none}
+.gk-soru{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.gk-soru .etiket{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--earth,var(--muted));font-weight:600}
+.gk-soru .cumle{font-family:var(--ru);font-size:19px;line-height:1.45}
+.gk-soru .ceviri{color:var(--muted);font-size:14px}
+.gk-soru .secenek{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+@media (max-width:520px){.gk-soru .secenek{grid-template-columns:1fr}.gk-ust{grid-template-columns:1fr}.gk-seri{flex-direction:row;gap:8px;justify-content:flex-start}}
+.gk-soru .secenek button{font:inherit;font-family:var(--ru);font-size:17px;text-align:left;padding:9px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.gk-soru .secenek button:disabled{cursor:default;opacity:1}
+.gk-soru .secenek button.ok{border-color:var(--sage,#8FA88C);background:var(--sage-soft,#E6EDE2)}
+.gk-soru .secenek button.no{border-color:var(--accent);background:var(--accent-soft)}
+.gk-soru .aciklama{font-size:14px;border-top:1px dashed var(--line);padding-top:8px}
+.gk-soru .aciklama a{white-space:nowrap}
+.gk-soru .yonerge{margin:0;font-size:14px;color:var(--muted)}
+.gk-soru .cumle[lang=tr],.gk-soru .secenek button[lang=tr]{font-family:var(--ui);font-size:16px}
+.gk-soru .devam-dugme{font:inherit;font-size:13px;font-weight:600;color:var(--blue);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+.gk-kart .arka small.not{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);font-size:12px}
+.gk-bitti{background:var(--sage-soft,#E6EDE2);border:1px solid var(--sage,#8FA88C);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.gk-bitti p{margin:0}
+.gk-bitti .dugmeler{display:flex;flex-wrap:wrap;gap:8px}
+/* Hazırlık sayfası ve ana sayfadaki küçük kutu */
+.gunluk-kutu .gk-ust{grid-template-columns:auto 1fr auto}
+@media (max-width:620px){.gunluk-kutu .gk-ust{grid-template-columns:auto 1fr}.gunluk-kutu .gk-ust .dugme{grid-column:1/-1;text-align:center}}

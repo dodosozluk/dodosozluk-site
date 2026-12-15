@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="stil.css">
 <link rel="stylesheet" href="dodo-ek.css">
 <link rel="stylesheet" href="dodo-tema.css">
+<link rel="stylesheet" href="gunluk.css">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
@@ -37,7 +38,7 @@
 <nav aria-label="Ana menü"><a class="nav-yds" href="yds-hazirlik.html" aria-current="page">YDS hazırlık</a><a href="yds-calis.html">Kartlar</a><a href="kokler.html">Ön ekler</a><a href="kaliplar.html">Kalıplar</a><a href="oyunlar.html">Oyunlar</a></nav>
 <div class="search"><input id="q" type="search" placeholder="Rusça ya da Türkçe yazın: резать, kesmek…" aria-label="Sözlükte ara" autocomplete="off" data-kok=""><div id="sonuc" class="sonuc" hidden></div></div>
 </header>
-<nav class="alt-menu" aria-label="YDS hazırlık bölümleri"><span class="alt-bas">YDS hazırlık:</span><a href="yds-hazirlik.html" aria-current="page">Hazırlık yolu</a><a href="bag-kontrolu.html">Bağ kontrolü</a><a href="rota.html">Çalışma rotam</a><a href="dersler.html">Dersler</a><a href="cikmis-harita.html">Soru haritası</a><a href="deneme-sinavi.html">Deneme sınavları</a><a href="yds.html">YDS kelimeleri</a></nav>
+<nav class="alt-menu" aria-label="YDS hazırlık bölümleri"><span class="alt-bas">YDS hazırlık:</span><a href="yds-hazirlik.html" aria-current="page">Hazırlık yolu</a><a href="gunluk.html">Günün görevi</a><a href="bag-kontrolu.html">Bağ kontrolü</a><a href="rota.html">Çalışma rotam</a><a href="dersler.html">Dersler</a><a href="cikmis-harita.html">Soru haritası</a><a href="deneme-sinavi.html">Deneme sınavları</a><a href="yds.html">YDS kelimeleri</a></nav>
 <main id="icerik">
 
 <section class="block">
@@ -53,6 +54,16 @@
 <div id="s2"><b data-tarih="2027-11-21">21 Kasım 2027</b><span>2027 YDS/2 · başvuru 5–13 Ekim</span></div>
 </div>
 <p class="not-kutu">Tarihler ÖSYM'nin 2027 sınav takviminden alınmıştır; başvurudan önce ÖSYM duyurusundan kontrol edin. Dodo Sözlük'ün ÖSYM ile bir bağı yoktur.</p>
+</section>
+
+<!-- GUNLUK_KUTU_V1 -->
+<section class="block gunluk-kutu" aria-labelledby="h-gunluk-kutu">
+<p class="eyebrow" id="h-gunluk-kutu">Günün görevi</p>
+<div class="gk-ust">
+<div class="gk-seri"><b data-gunluk-seri>0</b><span>gün seri</span></div>
+<div><p data-gunluk-durum>Her gün 10 dakika: 5 tekrar kartı ve 3 soru. İlerlemen yalnız bu cihazda tutulur.</p><div data-gunluk-hafta></div></div>
+<a class="dugme ana" href="gunluk.html">Bugünün görevini aç</a>
+</div>
 </section>
 
 <section class="block" aria-labelledby="h-yol">
@@ -148,6 +159,7 @@
 })();
 </script>
 <script src="/dodo-ek.js" defer></script>
+<script src="gunluk.js" defer></script>
 <!-- Cloudflare Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "724421cb1ca64c70967db2a96999bd0d"}'></script>
 <!-- End Cloudflare Web Analytics -->

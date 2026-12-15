@@ -1,1 +1,1 @@
-ARAP("t-1299",[["эмка","эмка","(konuşma dili, tarihî) GAZ-M1 otomobili","",10],["обрушить","обрушить","yıkmak, çökertmek; (mecaz) (suçlama, tehdit) yağdırmak; 1. (büyük bir şeyi) yıkmak, yerle bir etmek; 2. (konuşma dili, m","рушить обрушивать",10]]);
+ARAP("t-1299",[["эмка","эмка","(konuşma dili, tarihî) GAZ-M1 otomobili","",10],["обрушить","обрушить","yıkmak, çökertmek; (mecaz) (suçlama, tehdit) yağdırmak; 1. (büyük bir şeyi) yıkmak, yerle bir etmek; 2. (konuşma dili, m","обрушивать рушить",10]]);
