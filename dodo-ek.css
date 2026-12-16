@@ -100,3 +100,6 @@ ol.yol .durum{font-size:13px;color:var(--muted)}ol.yol .durum:empty{display:none
   /* Ders sayfası: okuma genişliği biraz artar */
   .wrap:has(article.ders){max-width:860px}
 }
+/* ara-bosluk v1 başlangıç: ara_bosluk.py ekler; elle değiştirmeyin */
+@media (max-width:620px){body:has(> .ara-dugme){padding-bottom:calc(80px + env(safe-area-inset-bottom))}}
+/* ara-bosluk v1 bitiş */

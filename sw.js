@@ -1,6 +1,6 @@
 /* Dodo Sözlük çevrimdışı çalışma (service worker) v1. cevrimdisi.py üretir; elle değiştirmeyin. */
 'use strict';
-var SURUM = 'd3464aea5631';
+var SURUM = '35bc5027caa6';
 var TEMEL = 'dodo-temel-' + SURUM;      /* sitenin görünüm dosyaları + çevrimdışı sayfası (her kurulumda yenilenir) */
 var SAYFA = 'dodo-sayfa-v1';            /* ziyaret edilen sayfalar */
 var DOSYA = 'dodo-dosya-v1';            /* ziyaret sırasında yüklenen öteki dosyalar */
